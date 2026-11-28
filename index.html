@@ -1172,6 +1172,22 @@
   #annc > h2:first-of-type { margin-top:2px !important; } #annc .tag { position:relative; z-index:2; }
   /* 줄 안 글자: 낱말 중간에서 끊기지 않게 */
   :is(.zbank,.qr,.zpity,.zcard,.scard,.list > *,#card) :is(b,small,p,span) { word-break:keep-all; overflow-wrap:anywhere; }
+  /* 11-29 점프 버튼: 산책 중에만, 엄지 닿는 오른쪽 아래(산책 끝 위) */
+  #jumpb { display:none; }
+  body.walking #jumpb { display:grid; place-items:center; width:74px; height:74px; min-height:74px; padding:0; border:0 !important; border-image:none !important; border-radius:50% !important;
+    background:url('./ui/kit/ring.webp') center/100% 100% no-repeat, radial-gradient(circle,#ffb347 0 46%,transparent 47%) !important; color:#fff7e4; font-family:var(--head); font-size:15px;
+    text-shadow:0 2px 0 #6a2d0c,1px 0 #6a2d0c,-1px 0 #6a2d0c; touch-action:manipulation; user-select:none; -webkit-user-select:none; }
+  body.walking #jumpb:active { transform:scale(.9); }
+  @media (pointer:fine) and (hover:hover) { body.walking #jumpb { width:58px; height:58px; min-height:58px; font-size:12px; } }
+  /* 11-29 사용자 "화면에 딱 보이는 UI는 꼭 필요한 버튼만": 오른쪽 줄은 상점·공룡 우리·뽑기·미션(+방문자 알 받기), 나머지는 더보기. 시계·접속자 수는 숨김, 족장 소식은 한 줄 */
+  #side .more-item { display:none !important; }
+  body.sidemore #side .more-item { display:grid !important; animation:ui-pop .28s cubic-bezier(.2,1.5,.4,1) both; }
+  @keyframes ui-pop { from { transform:scale(.6); opacity:0; } }
+  #moreb::before { content:"⋯" !important; -webkit-mask:none !important; mask:none !important; background:none !important; width:auto !important; height:auto !important; font-size:30px; line-height:.6; color:#fff3d6; text-shadow:0 2px 0 #5a2a0c; }
+  body.sidemore #moreb::before { content:"✕" !important; font-size:20px; line-height:1; }
+  #clock, #online { display:none !important; }
+  #news:not(.open) :is(small,.picks) { display:none !important; }
+  #news:not(.open) { white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
 </style>
 
 </head>
@@ -1213,9 +1229,10 @@
   <button id="zoob" class="mini ic">공룡 우리</button>
   <button id="drawb" class="mini ic">뽑기</button>
   <button id="qbtn" class="mini ic" hidden>오늘 미션</button>
-  <button data-tab="find" class="mini ic">찾기</button>
-  <button id="snd" class="mini ic">설정</button>
-  <button id="ride" class="mini ic">익룡</button>
+  <button data-tab="find" class="mini ic more-item">찾기</button>
+  <button id="snd" class="mini ic more-item">설정</button>
+  <button id="ride" class="mini ic more-item">익룡</button>
+  <button id="moreb" class="mini ic" aria-expanded="false">더보기</button>
 </div>
 
 <div id="card" class="box" hidden>
@@ -1370,6 +1387,7 @@
   <div id="walkside">
     <div id="saybox" hidden></div>
     <button id="spotact" class="ic" hidden></button>
+    <button id="jumpb" aria-label="점프">점프</button>
     <button id="walkend" class="mini ic">산책 끝</button>
   </div>
 </div>
@@ -1506,6 +1524,6 @@
   </div>
 </dialog>
 
-<script type="module" src="./app.js?v=ef61efb0"></script>
+<script type="module" src="./app.js?v=8bd6535e"></script>
 </body>
 </html>
