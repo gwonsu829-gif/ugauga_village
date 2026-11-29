@@ -486,6 +486,11 @@
   #annc .end { display:flex; gap:8px; justify-content:flex-end; padding:0 18px; } #annc .end button { min-height:44px; } #ango { background:linear-gradient(180deg,#ffb02a,#ff5a1a); color:#2a0e04; }
   #annc[open] { animation:sheetup .45s cubic-bezier(.2,1.25,.4,1); }
   /* 11-26 대결 무대·보스전 */
+  #seaw { position:fixed; inset:0; width:100vw; height:100vh; display:block; touch-action:none; } /* 11-29 바닷속 마을 */
+  #seahud { position:fixed; z-index:7; top:calc(62px + env(safe-area-inset-top,0px)); left:50%; transform:translateX(-50%); display:grid; gap:4px; justify-items:center; text-align:center; padding:8px 14px; width:max-content; max-width:min(520px,calc(100vw - 24px)); }
+  #seahud b { font-size:16px; } #seahud small { font-size:12px; opacity:.85; } #seahud[hidden], #seago[hidden] { display:none; }
+  #seago { position:fixed; z-index:9; left:50%; bottom:calc(160px + env(safe-area-inset-bottom,0px)); transform:translateX(-50%); padding:12px 22px; font-size:16px; }
+  body.sea :is(#walkhint,#afood,#ajob,#aev,#wline,#chatb,#errand,#chat,#saybox,#guide,#gring,#garrow,#hud,#news,#tr,#side,#menu,#next,#boss,#bossbar,#bwarn) { display:none !important; }
   #arena { position:fixed; inset:0; width:100vw; height:100vh; z-index:14; display:block; } #arena[hidden] { display:none; }
   body.arena :is(#hud,#news,#tr,#side,#menu,#next,#stick,#walkhint,#saybox,#guide,#gring,#garrow,#bossbar) { display:none !important; }
   #arhud { position:fixed; z-index:16; top:calc(12px + env(safe-area-inset-top,0px)); left:50%; transform:translateX(-50%); width:min(560px,calc(100vw - 20px)); display:grid; grid-template-columns:1fr 1fr; gap:10px; pointer-events:none; }
@@ -1509,9 +1514,12 @@
   <div class="seg"><button id="sl">왼쪽</button><button id="sr">오른쪽</button></div>
   <p class="note">마을 소리 (물소리·바람·모닥불)</p>
   <div class="seg"><button id="son">켜기</button><button id="soff">끄기</button></div>
+  <p class="note">산책할 때 족장이 내 공룡 타기 (어린 공룡부터)</p>
+  <div class="seg"><button id="ron">타기</button><button id="roff">내리기</button></div>
   <p class="note setlinks"><a href="./privacy.html" target="_blank" rel="noopener">개인정보처리방침</a> · <button id="delacc" class="linkb" hidden>계정 삭제</button></p>
 </dialog>
 
+<div id="seahud" class="box" hidden></div><button id="seago" hidden>바닷속 마을로 들어가기</button>
 <canvas id="arena" hidden></canvas><div id="arhud" hidden></div><div id="pops"></div>
 <div id="bossbar" hidden><b>보스 출현!</b> <span class="bossname">멸망의 용암 군주</span> <em id="bossleft"></em> <button id="bossgo">보스전 가기</button></div>
 <div id="boss" hidden><div class="bh"><b class="bossname">멸망의 용암 군주</b><span id="bhpt"></span><i><u id="bhp"></u></i></div><div id="btop"></div>
@@ -1561,6 +1569,6 @@
   </div>
 </dialog>
 
-<script type="module" src="./app.js?v=6e7bedff"></script>
+<script type="module" src="./app.js?v=a16f2f1e"></script>
 </body>
 </html>
