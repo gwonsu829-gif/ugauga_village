@@ -140,6 +140,8 @@
   #side { position:fixed; right:10px; bottom:calc(152px + var(--sb)); display:flex; flex-direction:column; align-items:flex-end; gap:8px; }
 
   /* ── 다음 할 일: 늘 하나만, 메뉴 바로 위 가운데 ── */
+  #todayb { position:fixed; z-index:2; left:max(10px, env(safe-area-inset-left,0px)); bottom:calc(150px + var(--sb)); min-height:40px; padding:0 14px; border-radius:999px; font-weight:800; font-size:13px; } #todayb b { color:#ffe08a; margin-left:4px; } #todayb[hidden] { display:none; }
+  #card:not([hidden]) ~ #todayb, #sheet:not([hidden]) ~ #todayb, body.walking #todayb, body.intro #todayb, body.sea #todayb, body.shoot #todayb { display:none !important; } #todaylist .ok { opacity:.6; } #todaylist .td b::before { content:"☐ "; } #todaylist .ok b::before { content:"☑ "; }
   #next { position:fixed; left:50%; bottom:calc(90px + var(--sb)); transform:translateX(-50%); z-index:2; max-width:calc(100vw - 24px); min-height:54px;
     padding:0 16px 0 20px; border-radius:999px; flex-direction:row-reverse; gap:10px; font-size:16px; overflow:hidden; animation:nudge 2.4s ease-in-out infinite; white-space:nowrap; }
   #next small { display:block; font-size:10.5px; font-weight:800; color:#8a4a06; letter-spacing:0; margin-bottom:1px; }
@@ -214,7 +216,10 @@
   #cinfo { display:flex; flex-wrap:wrap; gap:4px; margin-top:5px !important; }
   #cinfo span { padding:2px 8px; border-radius:999px; font-size:11px; background:rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.1); white-space:nowrap; }
   #cinfo span.hot { color:#2a1606; background:linear-gradient(180deg,#ffe28a,var(--gold)); border-color:#ffe7a8; font-weight:800; }
-  #cfeed { min-height:46px; font-size:15px; }
+  #cfeed { min-height:46px; font-size:15px; } #cfeed.hot { animation:cfhot 1.1s ease-in-out infinite; } @keyframes cfhot { 50% { transform:scale(1.04); filter:brightness(1.15); } }
+  #cgrow { display:flex; gap:10px; align-items:center; margin:8px 0; padding:8px 10px; border-radius:12px; background:rgba(0,0,0,.18); } #cgrow[hidden] { display:none; } #cgrow .gl { flex:1; min-width:0; display:grid; gap:5px; } #cgrow .gl > b { font-size:12.5px; }
+  #cgrow .gb { display:grid; grid-template-columns:34px 1fr auto; gap:6px; align-items:center; font-size:11.5px; font-weight:800; } #cgrow .gb i { height:9px; border-radius:9px; background:rgba(255,255,255,.15); overflow:hidden; } #cgrow .gb u { display:block; height:100%; background:linear-gradient(90deg,#7ad36a,#f2c53a); border-radius:9px; }
+  #cgrow .gr { display:grid; justify-items:center; font-size:10.5px; opacity:.85; } #cgrow .gsil { width:56px; height:56px; filter:brightness(0) drop-shadow(0 0 4px #ffe08a); opacity:.55; }
   body:has(#card:not([hidden])) #news { display:none; } /* 카드가 열리면 족장 공지는 잠깐 숨긴다(겹쳐 보여서) */
   #ctiles { display:flex; gap:6px; } #cshare { display:contents; }
   #ctiles > :is(button,a), #cshare > button { flex:1 1 0; min-width:0; flex-direction:column; min-height:60px; padding:6px 2px 5px; gap:3px; font-size:11px; line-height:1.15; border-radius:14px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
@@ -239,7 +244,9 @@
   #ifind { margin-bottom:10px; }
   #ifind button { padding:0 16px 0 13px; }
   #intro .two { display:grid; grid-template-columns:1fr 1.25fr; gap:8px; }
-  #intro .two button { padding:0 8px; }
+  #intro .two button { padding:0 8px; white-space:nowrap; font-size:clamp(12px,3.7vw,15px); }
+  #ifind button { white-space:nowrap; flex:0 1 auto !important; width:auto !important; max-width:46%; font-size:clamp(12px,3.6vw,15px); padding:0 12px 0 10px !important; } #ifind input { min-width:0; flex:1 1 auto !important; width:auto !important; }
+  #ihow { margin:0 0 10px; } #ihow summary { cursor:pointer; list-style:none; font-size:13px; font-weight:800; color:var(--gold); padding:6px 2px; } #ihow summary::-webkit-details-marker { display:none; } #ihow summary::after { content:" ▾"; } #ihow[open] summary::after { content:" ▴"; } #ihow ul { margin-top:6px; }
   @media (orientation:landscape) and (max-height:500px) { #intro > div { width:min(760px,100%); } #intro ul { grid-template-columns:1fr 1fr; } #intro > div { padding:12px 16px; } #intro .hero { margin-bottom:6px; } #intro .hero img { width:52px; height:52px; } #intro li { padding:6px 10px; } } /* 가로 화면: 설명을 두 줄로 놓아 아래 버튼까지 한 화면에 */
   #ifrom { margin:0 0 10px; padding:10px 12px; border-radius:var(--r-sm); background:linear-gradient(180deg,#fff1c4,#ffe08a); border:1px solid rgba(185,101,12,.3); font-size:14px; font-weight:800; text-align:center; word-break:keep-all; }
 
@@ -489,8 +496,18 @@
   #seaw { position:fixed; inset:0; width:100vw; height:100vh; display:block; touch-action:none; } /* 11-29 바닷속 마을 */
   #seahud { position:fixed; z-index:7; top:calc(62px + env(safe-area-inset-top,0px)); left:50%; transform:translateX(-50%); display:grid; gap:4px; justify-items:center; text-align:center; padding:8px 14px; width:max-content; max-width:min(520px,calc(100vw - 24px)); }
   #seahud b { font-size:16px; } #seahud small { font-size:12px; opacity:.85; } #seahud[hidden], #seago[hidden], #seaev[hidden], #seamap[hidden], #seactl[hidden] { display:none; }
-  #seahud .sh1 { display:flex; gap:10px; align-items:center; } #seahud .sh2 { font-size:11px; opacity:.75; }
-  #seaev { position:fixed; z-index:7; top:calc(132px + env(safe-area-inset-top,0px)); left:50%; transform:translateX(-50%); padding:6px 14px; font-weight:800; font-size:14px; white-space:nowrap; color:#ffe9a8; }
+  #sdeco { position:fixed; z-index:20; left:50%; bottom:calc(16px + env(safe-area-inset-bottom,0px)); transform:translateX(-50%); width:min(360px,calc(100vw - 20px)); display:grid; gap:8px; padding:12px 14px; }
+  #sdeco small { font-size:12px; opacity:.85; } #sdeco .sw { display:grid; grid-template-columns:repeat(8,1fr); gap:6px; } #sdeco .sw button { aspect-ratio:1; min-height:0; padding:0; border-radius:50% !important; border:3px solid transparent !important; border-image:none !important; } #sdeco .sw button.on { border-color:#ffe08a !important; box-shadow:0 0 0 2px #7a4a12; }
+  #sdeco .on4 { display:grid; grid-template-columns:1fr 1fr; gap:6px; } #sdeco .on4 .on { outline:3px solid #ffe08a; } #sdeco .row2 { display:grid; grid-template-columns:1fr 1.4fr; gap:8px; }
+  #seahud .sh1 { display:flex; gap:8px; align-items:baseline; white-space:nowrap; } #seahud .sh3 { display:flex; gap:6px; }
+  #seahud .sb { min-height:30px; height:30px; padding:0 10px; font-size:12px; font-weight:800; white-space:nowrap; border-radius:999px !important; border:2px solid #d99a2b !important; border-image:none !important; background:#3a2210 !important; color:#ffe9c0; box-shadow:none; }
+  #seahud .sb::before, #seahud .sb::after { display:none !important; } #guide .gb button { white-space:nowrap; } #seahud .sh2 { font-size:11px; opacity:.75; }
+  #seahud { left:max(10px, env(safe-area-inset-left,0px)); transform:none; top:calc(10px + env(safe-area-inset-top,0px)); justify-items:start; text-align:left; padding:6px 10px; max-width:calc(100vw - 150px); }
+  #sealeg { position:fixed; z-index:7; right:max(6px, env(safe-area-inset-right,0px)); top:calc(172px + env(safe-area-inset-top,0px)); width:124px; margin:0; display:flex; flex-wrap:wrap; justify-content:center; gap:2px 6px; font-size:10.5px; font-weight:800; color:#e9fbff; text-shadow:0 1px 2px #000a; pointer-events:none; }
+  #sealeg i { display:inline-block; width:8px; height:8px; border-radius:50%; margin-right:2px; vertical-align:0; } #sealeg[hidden], #seaarr[hidden] { display:none; }
+  #seaarr { position:fixed; z-index:6; width:44px; height:44px; margin:-22px 0 0 -22px; display:grid; place-items:center; font-size:30px; color:#ffe066; text-shadow:0 0 8px #000, 0 0 14px #ffb627; pointer-events:none; }
+  @media (max-height:680px) { #seactl { gap:6px; bottom:calc(70px + env(safe-area-inset-bottom,0px)); } #seactl > button { width:56px; height:56px; min-height:56px; font-size:13px; } #seactl #sdash { width:66px; height:66px; } #seactl .sz button { width:38px; height:38px; min-height:38px; } }
+  #seaev { position:fixed; z-index:7; top:calc(206px + env(safe-area-inset-top,0px)); left:50%; transform:translateX(-50%); padding:6px 14px; font-weight:800; font-size:14px; max-width:calc(100vw - 24px); text-align:center; color:#ffe9a8; }
   #seamap { position:fixed; z-index:7; right:max(10px, env(safe-area-inset-right,0px)); top:calc(58px + env(safe-area-inset-top,0px)); width:112px; height:112px; border-radius:50%; pointer-events:none; filter:drop-shadow(0 4px 8px rgba(0,0,0,.4)); }
   #seactl { position:fixed; z-index:8; right:max(14px, env(safe-area-inset-right,0px)); bottom:calc(86px + env(safe-area-inset-bottom,0px)); display:grid; gap:10px; justify-items:center; touch-action:none; user-select:none; -webkit-user-select:none; }
   #seactl > button { width:70px; height:70px; min-height:70px; border-radius:50% !important; padding:0; font-size:15px; font-weight:800; color:#fff; border:3px solid #d99a2b !important; border-image:none !important; background:radial-gradient(circle at 35% 30%, #4fd4e8, #0e6a8a 70%) !important; box-shadow:0 4px 0 #07384a, 0 6px 14px rgba(0,0,0,.35); touch-action:none; }
@@ -498,7 +515,7 @@
   #seactl .sz { display:flex; gap:8px; } #seactl .sz button { width:44px; height:44px; min-height:44px; border-radius:50% !important; padding:0; font-size:22px; font-weight:900; }
   body.stickr #seactl { right:auto; left:max(14px, env(safe-area-inset-left,0px)); } body.sea #jumpb { display:none !important; }
   #seago { position:fixed; z-index:9; left:50%; bottom:calc(160px + env(safe-area-inset-bottom,0px)); transform:translateX(-50%); padding:12px 22px; font-size:16px; }
-  body.sea :is(#walkhint,#afood,#ajob,#aev,#wline,#chatb,#errand,#chat,#saybox,#guide,#gring,#garrow,#hud,#news,#tr,#side,#menu,#next,#boss,#bossbar,#bwarn) { display:none !important; }
+  body.sea :is(#walkhint,#afood,#ajob,#aev,#wline,#chatb,#errand,#chat,#saybox,#hud,#news,#tr,#side,#menu,#next,#boss,#bossbar,#bwarn,#evbar) { display:none !important; }
   #arena { position:fixed; inset:0; width:100vw; height:100vh; z-index:14; display:block; } #arena[hidden] { display:none; }
   body.arena :is(#hud,#news,#tr,#side,#menu,#next,#stick,#walkhint,#saybox,#guide,#gring,#garrow,#bossbar) { display:none !important; }
   #arhud { position:fixed; z-index:16; top:calc(12px + env(safe-area-inset-top,0px)); left:50%; transform:translateX(-50%); width:min(560px,calc(100vw - 20px)); display:grid; grid-template-columns:1fr 1fr; gap:10px; pointer-events:none; }
@@ -1235,11 +1252,10 @@
   @keyframes ui-pop { from { transform:scale(.6); opacity:0; } }
   #moreb::before { content:"⋯" !important; -webkit-mask:none !important; mask:none !important; background:none !important; width:auto !important; height:auto !important; font-size:30px; line-height:.6; color:#fff3d6; text-shadow:0 2px 0 #5a2a0c; }
   body.sidemore #moreb::before { content:"✕" !important; font-size:20px; line-height:1; }
-  #clock, #online { display:none !important; }
+  #clock { display:none !important; } /* 11-30 사용자: 실시간 접속자 수는 다시 보이게 */
   #news:not(.open) :is(small,.picks) { display:none !important; }
   #news:not(.open) { white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
 </style>
-
 </head>
 <body>
 <canvas id="c"></canvas>
@@ -1288,6 +1304,7 @@
 <div id="card" class="box" hidden>
   <button class="x">닫기</button>
   <div id="chead"><canvas id="cpic" width="160" height="160" hidden></canvas><div><b id="cid"></b><p id="cinfo"></p></div></div>
+  <div id="cgrow" hidden></div>
   <button id="cfeed" class="ic" hidden></button>
   <div id="ctiles">
     <button id="cwalk" class="ghost ic" hidden>산책</button>
@@ -1413,6 +1430,7 @@
   </div>
 </section>
 
+<button id="todayb" hidden>오늘 <b>0/0</b></button><dialog id="today" class="box"><button class="x" id="todayx">닫기</button><h2>오늘 할 일</h2><p class="note" id="todaynote"></p><div id="todaylist" class="list"></div></dialog>
 <button id="next" class="ic" hidden><span><small>다음 할 일</small><b></b></span></button>
 <nav id="menu" class="box">
   <button data-tab="dex">도감</button>
@@ -1447,17 +1465,18 @@
     <div class="hero"><img src="./loading.webp" alt="" width="72" height="72"><div>
       <h2>댓글 한 줄에,<br>내 집과 공룡 알 하나.</h2>
       <p class="sub">원시시대 마을, 우가우가마을</p></div></div>
-    <ul>
+    <details id="ihow"><summary>어떻게 하나요?</summary><ul>
       <li><b>집</b>내 아이디가 새겨진 집 한 채가 생겨요</li>
       <li><b>알</b>집 옆 둥지에 공룡 알이 놓여요. 무엇이 나올지는 아이디마다 달라요</li>
       <li><b>시대</b>팔로워가 늘면 마을 전체가 다음 시대로 넘어가요. 알이 깨고, 아기 공룡이 자라요</li>
-      <li><b>먹이</b>산책하며 먹이를 주워 내 알에게 주면 알이 커져요. 2,000개를 먹은 알은 마을보다 먼저 깨고(깨기 전엔 먹인 먹이가 2배), 아주 많이 먹으면 7배까지 커요</li>
-    </ul>
+      <li><b>먹이</b>산책하며 먹이를 주워 내 알에게 주면 알이 커져요. 2,000개를 먹으면 마을보다 먼저 깨요(깨기 전엔 먹인 먹이가 2배)</li>
+      <li><b>성장</b>깬 뒤엔 먹이와 코인으로 아기 → 어린 공룡 → 성체로 커져요. 어린 공룡부터는 족장이 등에 타요</li>
+    </ul></details>
     <p id="ifrom" hidden></p>
     <p id="istat"></p>
     <form id="ifind" class="row">
-      <input id="iq" aria-label="아이디로 집 찾기, 주민이 아니면 내 공룡 미리보기" placeholder="내 인스타 아이디" autocomplete="off" autocapitalize="off" spellcheck="false">
-      <button class="ic">공룡 보기</button>
+      <input id="iq" aria-label="아이디로 집 찾기, 주민이 아니면 내 공룡 미리보기" placeholder="인스타 아이디" autocomplete="off" autocapitalize="off" spellcheck="false">
+      <button class="ic">내 공룡 보기</button>
     </form>
     <div class="two">
       <button id="ilook" class="ghost">마을 구경하기</button>
@@ -1524,10 +1543,12 @@
   <div class="seg"><button id="son">켜기</button><button id="soff">끄기</button></div>
   <p class="note">산책할 때 족장이 내 공룡 타기 (어린 공룡부터)</p>
   <div class="seg"><button id="ron">타기</button><button id="roff">내리기</button></div>
+  <p class="note">가볍게 보기 (오래된 휴대폰이 느릴 때: 그림자·화질을 낮춰요, 바꾸면 다시 불러와요)</p>
+  <div class="seg"><button id="lon">켜기</button><button id="loff">끄기</button></div>
   <p class="note setlinks"><a href="./privacy.html" target="_blank" rel="noopener">개인정보처리방침</a> · <button id="delacc" class="linkb" hidden>계정 삭제</button></p>
 </dialog>
 
-<div id="seahud" class="box" hidden></div><p id="seaev" class="box" hidden></p><canvas id="seamap" width="240" height="240" hidden></canvas><div id="seactl" hidden><div class="sz"><button id="szin" aria-label="확대">+</button><button id="szout" aria-label="축소">−</button></div><button id="sup">위로</button><button id="sdash">돌진</button><button id="sdn">아래로</button></div><button id="seago" hidden>바닷속 마을로 들어가기</button>
+<div id="seahud" class="box" hidden></div><p id="seaev" class="box" hidden></p><canvas id="seamap" width="240" height="240" hidden></canvas><p id="sealeg" hidden><i style="background:#7dff9a"></i>먹이 <i style="background:#ffb627"></i>보물 <i style="background:#7af3ff"></i>이벤트 <i style="background:#ffd34a"></i>내 집</p><div id="seaarr" hidden>▲</div><div id="seactl" hidden><div class="sz"><button id="szin" aria-label="확대">+</button><button id="szout" aria-label="축소">−</button></div><button id="sup">위로</button><button id="sdash">돌진</button><button id="sdn">아래로</button></div><button id="seago" hidden>바닷속 마을로 들어가기</button>
 <canvas id="arena" hidden></canvas><div id="arhud" hidden></div><div id="pops"></div>
 <div id="bossbar" hidden><b>보스 출현!</b> <span class="bossname">멸망의 용암 군주</span> <em id="bossleft"></em> <button id="bossgo">보스전 가기</button></div>
 <div id="boss" hidden><div class="bh"><b class="bossname">멸망의 용암 군주</b><span id="bhpt"></span><i><u id="bhp"></u></i></div><div id="btop"></div>
@@ -1577,6 +1598,6 @@
   </div>
 </dialog>
 
-<script type="module" src="./app.js?v=a56727a7"></script>
+<script type="module" src="./app.js?v=5e5259a6"></script>
 </body>
 </html>
