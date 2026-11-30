@@ -610,7 +610,7 @@
   #zrev.open #zregg.skip, #zregg.skip { display:none; }
   .zup { display:grid; gap:4px; padding:12px; margin-bottom:10px; border-radius:16px; background:linear-gradient(135deg,rgba(255,194,63,.16),rgba(255,255,255,.02)); border:2px solid rgba(255,194,63,.55); }
   .zup b { font-family:var(--head); font-weight:400; font-size:17px; } .zup small { font-size:12px; color:var(--ink2); } .zup .nx { color:#ffd36a; } .zup button { min-height:42px; margin-top:4px; }
-  .zlv { display:flex; gap:5px; } .zlv i { flex:1; height:8px; border-radius:4px; background:rgba(255,255,255,.12); } .zlv i.on { background:linear-gradient(90deg,#ffd36a,#ff9a2e); box-shadow:0 0 6px #ffb43a; }
+  .zlv { display:flex; gap:5px; } .zlv.many { gap:2px; } .hroad { display:flex; gap:4px; overflow-x:auto; padding:2px 0 8px; margin:-4px 0 6px; scrollbar-width:none; } .hroad b { flex:none; align-self:center; font-size:11px; opacity:.65; padding-left:4px; } .hroad span { flex:none; font-size:12px; padding:3px 8px; border-radius:10px; background:rgba(255,255,255,.08); opacity:.55; white-space:nowrap; } .hroad span.done { opacity:.9; } .hroad span.now { background:#ffb43a; color:#2a1a08; opacity:1; font-weight:700; } .zlv i { flex:1; height:8px; border-radius:4px; background:rgba(255,255,255,.12); } .zlv i.on { background:linear-gradient(90deg,#ffd36a,#ff9a2e); box-shadow:0 0 6px #ffb43a; }
   .zdex { display:grid; grid-template-columns:repeat(4,1fr); gap:6px; } .zdex div { display:grid; gap:2px; justify-items:center; padding:6px 2px; border-radius:12px; background:rgba(255,255,255,.04); border:1px solid var(--line); font-size:10.5px; text-align:center; line-height:1.2; }
   .zdex canvas { width:100%; aspect-ratio:1; } .zdex div.no canvas { filter:brightness(0) opacity(.55); } .zdex div.no { color:var(--ink2); }
   :is(#zoob,#shopb,#drawb,#qbtn,#side [data-tab=find],#snd,#ride,#join,#menu [data-tab=dex],#menu [data-tab=bag],#myegg,#menu [data-tab=spot],#menu [data-tab=era],#purse,#coinp,#chatb,#setb,#errand,#walkend,#cwalk,#cfeed)::before {
@@ -1256,6 +1256,7 @@
   #news:not(.open) :is(small,.picks) { display:none !important; }
   #news:not(.open) { white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
 </style>
+
 </head>
 <body>
 <canvas id="c"></canvas>
@@ -1598,6 +1599,6 @@
   </div>
 </dialog>
 
-<script type="module" src="./app.js?v=5e5259a6"></script>
+<script type="module" src="./app.js?v=2b8e4302"></script>
 </body>
 </html>
