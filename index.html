@@ -349,22 +349,44 @@
   }
   @media (max-height:520px) { #news, #next { display:none; } #sheet { max-height:calc(100vh - 110px); } #side { bottom:calc(84px + var(--sb)); } }
 
-  #load { position:fixed; inset:0; z-index:20; display:grid; place-content:center; justify-items:center; text-align:center; padding:24px;
-    background:radial-gradient(circle at 50% 36%, #fff0d2 0, #f8cc93 42%, #e89c5a 100%); transition:opacity .5s; }
+  /* 12-03 고급 로딩: 밤 숲 + 금빛 테. 공룡 그림(loading.webp)은 그대로 */
+  #load { position:fixed; inset:0; z-index:20; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; padding:24px; overflow:hidden; color:#f7eedc;
+    background:radial-gradient(ellipse 90% 70% at 50% 40%, #2b3d2e 0, #15221a 46%, #080d0a 100%); }
+  #load::before { content:""; position:absolute; inset:-20%; pointer-events:none; opacity:.55; /* 떠다니는 금가루 */
+    background:radial-gradient(1.5px 1.5px at 12% 22%, #f8c65b 50%, transparent 51%), radial-gradient(1px 1px at 78% 18%, #ffe4a0 50%, transparent 51%), radial-gradient(2px 2px at 64% 72%, #f8c65b 50%, transparent 51%), radial-gradient(1px 1px at 28% 80%, #ffe4a0 50%, transparent 51%), radial-gradient(1.5px 1.5px at 90% 56%, #f8c65b 50%, transparent 51%), radial-gradient(1px 1px at 42% 12%, #fff 50%, transparent 51%), radial-gradient(1.5px 1.5px at 8% 62%, #ffe4a0 50%, transparent 51%);
+    animation:dust 14s linear infinite; }
+  #load::after { content:""; position:absolute; inset:0; pointer-events:none; background:radial-gradient(ellipse at 50% 50%, transparent 55%, rgba(0,0,0,.55) 100%); }
   #load.done { display:none; } /* 서서히 사라지게 했더니 첫 안내 카드 뒤로 "마을 짓는 중" 글씨가 비쳤다 */
-  #load .badge { width:min(54vw,220px); aspect-ratio:1; border-radius:50%; overflow:hidden; background:#ffeccb; border:6px solid #fffaf0;
-    box-shadow:0 0 0 10px rgba(255,250,240,.35), 0 14px 0 rgba(46,36,24,.14); animation:bob 1.8s ease-in-out infinite; }
-  #load img { width:100%; height:100%; display:block; object-fit:cover; transform:scale(1.14) translateY(2%); }
-  #load h2 { margin:24px 0 0; font-family:var(--head); font-size:32px; font-weight:400; letter-spacing:-.5px; }
-  #load .say { position:relative; margin:16px 0 0; padding:11px 18px 12px; min-width:230px; max-width:300px; background:#fffaf0; border:2px solid var(--edge); border-radius:16px; box-shadow:0 4px 0 rgba(46,36,24,.25); font-size:16px; font-weight:700; }
-  #load .say::before { content:""; position:absolute; top:-9px; left:50%; width:14px; height:14px; margin-left:-7px; background:#fffaf0; border-left:2px solid var(--edge); border-top:2px solid var(--edge); transform:rotate(45deg); }
-  #load .say b { display:block; margin-bottom:2px; font-size:12px; color:var(--edge); }
-  #load .prog { width:170px; height:12px; margin-top:20px; border:2px solid var(--edge); border-radius:7px; background:rgba(255,250,240,.7); overflow:hidden; }
-  #load .prog i { display:block; width:42%; height:100%; border-radius:5px; background:var(--gold); animation:slide 1.2s ease-in-out infinite alternate; }
-  @keyframes bob { 0%,100% { transform:translateY(0) rotate(-2deg); } 50% { transform:translateY(-8px) rotate(2deg); } }
-  @keyframes slide { from { transform:translateX(-12%); } to { transform:translateX(150%); } }
+  #load .stage { position:relative; z-index:1; display:flex; flex-direction:column; align-items:center; }
+  #load .halo { position:relative; display:grid; place-items:center; width:min(56vw,232px,42vh); aspect-ratio:1; }
+  #load .halo::before { content:""; position:absolute; inset:-34%; border-radius:50%; /* 뒤에서 천천히 도는 빛살 */
+    background:repeating-conic-gradient(from 0deg, rgba(248,198,91,.16) 0 6deg, transparent 6deg 18deg); -webkit-mask:radial-gradient(circle, #000 30%, transparent 70%); mask:radial-gradient(circle, #000 30%, transparent 70%); animation:spin 40s linear infinite; }
+  #load .halo::after { content:""; position:absolute; inset:-12%; border-radius:50%; background:radial-gradient(circle, rgba(248,198,91,.32), transparent 66%); animation:glow 3.2s ease-in-out infinite; }
+  #load .badge { position:relative; z-index:1; width:100%; height:100%; border-radius:50%; overflow:hidden; background:#ffeccb; padding:0;
+    border:3px solid transparent; background-image:linear-gradient(#ffeccb,#ffeccb), conic-gradient(from 210deg, #fff3c9, #c98f2e, #ffe4a0, #8a5a1c, #fff3c9); background-origin:border-box; background-clip:padding-box, border-box;
+    box-shadow:0 0 0 6px rgba(8,13,10,.65), 0 0 0 7px rgba(248,198,91,.45), 0 24px 50px rgba(0,0,0,.55); animation:bob 2.4s ease-in-out infinite; }
+  #load img { width:100%; height:100%; display:block; object-fit:cover; border-radius:50%; transform:scale(1.14) translateY(2%); }
+  #load .eyebrow { margin:min(30px,5vh) 0 0; display:flex; align-items:center; gap:12px; font:600 10px/1 var(--body); letter-spacing:.42em; color:rgba(248,198,91,.8); text-indent:.42em; }
+  #load .eyebrow::before, #load .eyebrow::after { content:""; width:34px; height:1px; background:linear-gradient(90deg, transparent, rgba(248,198,91,.8)); }
+  #load .eyebrow::after { transform:scaleX(-1); }
+  #load h2 { margin:10px 0 0; font-family:var(--head); font-size:clamp(30px,8.6vw,40px); font-weight:400; letter-spacing:.02em; line-height:1.1;
+    background:linear-gradient(180deg,#fff6d8 0%,#f8c65b 52%,#c98a2c 100%); -webkit-background-clip:text; background-clip:text; color:transparent; filter:drop-shadow(0 2px 0 rgba(60,36,10,.85)) drop-shadow(0 8px 18px rgba(0,0,0,.5)); }
+  #load .say { margin:14px 0 0; max-width:300px; min-height:2.6em; font:500 14px/1.45 var(--body); color:rgba(247,238,220,.78); }
+  #load .say b { display:block; margin-bottom:3px; font-size:10px; font-weight:700; letter-spacing:.24em; color:rgba(248,198,91,.75); }
+  #load .prog { position:relative; width:180px; height:2px; margin-top:16px; border-radius:2px; background:rgba(248,198,91,.16); overflow:hidden; }
+  #load .prog i { position:absolute; inset:0 auto 0 0; width:40%; border-radius:2px; background:linear-gradient(90deg, transparent, #ffe4a0, #f8c65b, transparent); box-shadow:0 0 10px #f8c65b; animation:slide 1.6s cubic-bezier(.6,0,.4,1) infinite; }
+  @keyframes bob { 0%,100% { transform:translateY(0) rotate(-1.5deg); } 50% { transform:translateY(-7px) rotate(1.5deg); } }
+  @keyframes slide { from { transform:translateX(-110%); } to { transform:translateX(260%); } }
+  @keyframes spin { to { transform:rotate(360deg); } }
+  @keyframes glow { 0%,100% { opacity:.65; transform:scale(.96); } 50% { opacity:1; transform:scale(1.04); } }
+  @keyframes dust { from { transform:translateY(0); } to { transform:translateY(-8%); } }
+  @media (orientation:landscape) and (max-height:520px) { /* 가로 휴대폰(앱): 공룡 왼쪽, 글 오른쪽 */
+    #load .stage { flex-direction:row; gap:min(8vw,64px); }
+    #load .halo { width:min(56vh,240px); }
+    #load .txt { display:flex; flex-direction:column; align-items:flex-start; text-align:left; }
+    #load .eyebrow { margin-top:0; } #load .eyebrow::before { display:none; } }
   body.shoot #load { display:none; }
-  @media (prefers-reduced-motion:reduce) { #load .badge, #load .prog i { animation:none; } }
+  @media (prefers-reduced-motion:reduce) { #load .badge, #load .prog i, #load .halo::before, #load .halo::after, #load::before { animation:none; } }
 
   /* ── 가운데 창(알 받는 법·공룡 미리보기·사진) ── */
   dialog { padding:22px 18px 18px; width:min(370px,calc(100vw - 24px)); max-height:calc(100vh - 24px); overflow:auto; color:var(--ink); border-radius:26px; }
@@ -1263,12 +1285,15 @@
 <canvas id="c"></canvas>
 
 <!-- 처음 들어올 때: 마을이 다 그려질 때까지 흔들리는 알과 족장 한마디 -->
-<div id="load">
-  <div class="badge"><img src="./loading.webp" alt="" width="640" height="640"></div>
-  <h2>우가우가마을</h2>
-  <p class="say"><b>족장 우가</b><span id="loadmsg">우가! 마을 짓는 중. 잠깐 기다려라.</span></p>
-  <div class="prog"><i></i></div>
-</div>
+<div id="load"><div class="stage">
+  <div class="halo"><div class="badge"><img src="./loading.webp" alt="" width="640" height="640"></div></div>
+  <div class="txt">
+    <p class="eyebrow">UGAUGA VILLAGE</p>
+    <h2>우가우가마을</h2>
+    <p class="say"><b>족장 우가</b><span id="loadmsg">우가! 마을 짓는 중. 잠깐 기다려라.</span></p>
+    <div class="prog"><i></i></div>
+  </div>
+</div></div>
 <script>(() => { // 기다리는 동안 족장 말이 바뀐다
   const lines = ['우가! 마을 짓는 중. 잠깐 기다려라.', '돌 나르는 중. 무겁다. 조금만.', '공룡 깨우는 중. 살살 깨워야 한다.', '모닥불 피우는 중. 후, 후.', '거의 다 됐다. 진짜다. 우가.'], p = document.getElementById('loadmsg'); let i = 0;
   window.loadTick = setInterval(() => { p.textContent = ++i > 12 ? '오래 걸린다. 새로 고쳐 봐라. 우가.' : lines[i % lines.length]; }, 1700);
