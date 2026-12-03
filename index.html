@@ -1278,8 +1278,109 @@
   #clock { display:none !important; } /* 11-30 사용자: 실시간 접속자 수는 다시 보이게 */
   #news:not(.open) :is(small,.picks) { display:none !important; }
   #news:not(.open) { white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
-</style>
 
+  /* ── 12-04 손맛 UI: 유리·금빛·빛번짐(AI 느낌) 대신 진한 외곽선 + 단단한 그림자 + 납작한 색. 위치·아이콘은 그대로 ── */
+  :root { --ink:#2b1a0e; --bark:#4a2e19; --bone:#f3e6c8; --drop:0 4px 0 #1c1009;
+    --plate:repeating-linear-gradient(0deg,rgba(0,0,0,.06) 0 2px,transparent 2px 9px),#4a2e19;
+    --lip:inset 0 2px 0 rgba(255,222,160,.22), inset 0 -3px 0 rgba(0,0,0,.22); }
+  /* 나무 판: 마을판·먹이 칩·행사 줄·오른쪽 버튼·아래 메뉴·족장 안내 */
+  :is(#hud,#tr .cur .mini,#evbar,#side > button,#side > #join,#side > #qbtn.hot,#menu,#guide,#news,#next) {
+    background:var(--plate) !important; border:2.5px solid var(--ink) !important; border-image:none !important;
+    box-shadow:var(--lip), var(--drop) !important; color:var(--bone) !important; text-shadow:none !important;
+    -webkit-backdrop-filter:none !important; backdrop-filter:none !important; }
+  #hud { border-radius:16px !important; padding:5px 14px 5px 5px !important; }
+  #hud::after { display:none !important; }
+  #hud h1 { color:#ffcf6e !important; } #hud h1 small { background:none !important; color:#cdb68e !important; padding:0 !important; }
+  #hud p { color:#e4d3b0 !important; } #hud #vnext { color:#ffcf6e !important; }
+  #hud #medal { background:#d9952e !important; color:var(--ink) !important; border:2.5px solid var(--ink) !important; box-shadow:inset 0 2px 0 #f6c46a, 0 2px 0 #1c1009 !important; text-shadow:none !important; }
+  #tr .cur .mini { border-radius:10px !important; padding:3px 12px 3px 34px !important; min-height:34px !important; position:relative; }
+  #tr .cur .mini::before { left:4px !important; width:26px !important; height:26px !important; }
+  #clock,#online { background:none !important; border:0 !important; box-shadow:none !important; color:var(--bone) !important; text-shadow:0 1px 0 #000, 0 0 3px #000; }
+  #evbar { background:repeating-linear-gradient(0deg,rgba(0,0,0,.07) 0 2px,transparent 2px 9px),#7a2f18 !important; border-radius:14px !important; }
+  :is(#news,#next) { border-radius:12px !important; }
+  #next b, #news b { background:#ffcf6e !important; color:var(--ink) !important; }
+  #side > button,#side > #join,#side > #qbtn.hot { border-radius:16px !important; aspect-ratio:1; text-shadow:0 1px 0 #000 !important; }
+  #side > .dot:first-of-type,#side > #qbtn.hot,#side > #join { background:repeating-linear-gradient(0deg,rgba(0,0,0,.06) 0 2px,transparent 2px 9px),#9a4a1c !important; color:#ffe0a0 !important; }
+  #side > button::before { transition:transform .12s; } #side > button:active { transform:translateY(3px); box-shadow:var(--lip), 0 1px 0 #1c1009 !important; }
+  /* 지금 눌러야 할 버튼: 3초마다 한 번 꿈틀(빛 대신) */
+  body #side > :is(.dot:first-of-type,#qbtn.hot,#join) { animation:nudge 3s 1.2s ease-in-out infinite !important; }
+  @keyframes nudge { 0%,82%,100% { transform:none; } 86% { transform:rotate(-7deg) scale(1.06); } 90% { transform:rotate(6deg) scale(1.06); } 94% { transform:rotate(-3deg); } }
+  /* 아래 메뉴: 고른 칸만 밝은 판이 솟는다 */
+  #menu { border-radius:18px !important; padding:5px 6px !important; }
+  #menu button,#menu #myegg { background:none !important; border:0 !important; border-image:none !important; min-height:60px !important; color:#d9c59f !important; text-shadow:none !important; box-shadow:none !important; border-radius:12px !important; }
+  #menu button.on { background:#6b4426 !important; color:#ffe0a0 !important; box-shadow:inset 0 2px 0 rgba(255,222,160,.25), 0 0 0 2px var(--ink) !important; transform:translateY(-2px) !important; }
+  #menu button:active::before { transform:translateY(2px); }
+  #menu #myegg { color:#ffcf6e !important; margin-top:-14px; }
+  #menu #myegg::before { width:40px !important; height:40px !important; margin-bottom:6px !important; border-radius:50%; background-color:transparent; box-shadow:0 0 0 2.5px var(--ink), 0 3px 0 2.5px #1c1009;
+    background-image:var(--img), radial-gradient(circle at 50% 35%,#f6dca0,#d9952e) !important; background-size:84% auto, cover !important; background-position:center !important; background-repeat:no-repeat !important;
+    animation:wobble 4s 2s ease-in-out infinite; transform-origin:50% 90%; }
+  @keyframes wobble { 0%,88%,100% { transform:none; } 91% { transform:rotate(-8deg); } 94% { transform:rotate(6deg); } 97% { transform:rotate(-3deg); } }
+  #guide { border-radius:16px !important; }
+  /* 알림: 짙은 판 사이에 누런 쪽지 한 장 */
+  #toast { background:none !important; border:0 !important; box-shadow:none !important; }
+  #toast p { background:#f3e6c8 !important; color:var(--ink) !important; border:2.5px solid var(--ink) !important; border-radius:10px !important; box-shadow:var(--drop) !important; text-shadow:none !important;
+    animation:note .25s ease-out both !important; }
+  @keyframes note { from { opacity:0; transform:translateY(-10px) rotate(-1.5deg); } }
+  @media (max-width:600px) { #toast { left:12px !important; transform:none !important; width:auto !important; max-width:calc(100vw - 92px) !important; justify-items:start !important; } } /* 알림이 '알 받기'를 가리지 않게 */
+  /* 먹이·코인 숫자가 바뀌면 톡 */
+  #tr .cur .mini.bump { animation:bump .3s ease-out; }
+  @keyframes bump { 40% { transform:scale(1.1); } }
+  /* 로딩 끝나고 들어올 때: 짧고 담백하게 */
+  body.entered :is(#hud,#tr) { animation:dropIn .35s ease-out both; }
+  body.entered #menu { animation:riseUp .35s .05s ease-out both; }
+  @keyframes dropIn { from { opacity:0; transform:translateY(-16px); } }
+  @keyframes riseUp { from { opacity:0; transform:translateY(20px); } }
+  /* 창: 양피지 + 진한 외곽선 + 안쪽 한 줄 테 */
+  :is(#sheet,#card,dialog.box,#intro > .box) { border:3px solid var(--ink) !important; border-image:none !important; border-radius:16px !important; background:#f1dfb5 !important;
+    box-shadow:inset 0 0 0 4px #f1dfb5, inset 0 0 0 5.5px #c9a466, 0 6px 0 #1c1009, 0 16px 30px rgba(0,0,0,.35) !important; }
+  #annc { border-width:3px !important; }
+  :is(#sheet:not([hidden]),#card:not([hidden]),dialog.box[open],#intro:not([hidden]) > .box) { animation:panelIn .22s ease-out both; }
+  @keyframes panelIn { from { opacity:0; transform:translateY(12px) scale(.98); } }
+  :is(#sheet > [data-tab] > h2:first-of-type,#sheet .shophead > h2:first-of-type,dialog.box > h2:first-of-type) {
+    height:auto !important; min-height:0 !important; width:auto !important; max-width:100%; padding:7px 22px !important; margin:2px auto 12px !important;
+    background:#4a2e19 !important; border:2.5px solid var(--ink); border-radius:10px; color:#ffcf6e !important;
+    text-shadow:none !important; font-size:clamp(15px,4.2vw,19px) !important; box-shadow:inset 0 2px 0 rgba(255,222,160,.22), 0 3px 0 #1c1009; display:table !important; transform:rotate(-1deg); }
+  #sheet .x { margin:-12px -10px 0 0 !important; } :is(#card,dialog.box) .x { top:-16px !important; right:-12px !important; }
+  #ihow summary { color:#8a4b12 !important; }
+  #intro input { background:#fffaf0 !important; color:var(--ink) !important; border:2.5px solid var(--ink) !important; border-radius:12px !important; box-shadow:inset 0 3px 0 rgba(0,0,0,.08) !important; }
+  #intro input::placeholder { color:#9c8360 !important; }
+  /* ── 12-04 스튜디오 마감: 외곽선 글씨·입체 판·화폐 칩 +·탭 솟음·창 뒤 어둡게·누름 반응 통일 ── */
+  :root { --ol:0 1.5px 0 #1c1009, 1.5px 0 0 #1c1009, -1.5px 0 0 #1c1009, 0 -1.5px 0 #1c1009, 1px 1px 0 #1c1009, -1px 1px 0 #1c1009, 1px -1px 0 #1c1009, -1px -1px 0 #1c1009, 0 3px 0 #1c1009;
+    --plate:repeating-linear-gradient(0deg,rgba(0,0,0,.05) 0 2px,transparent 2px 9px), linear-gradient(180deg,#5f3c20,#432914 55%,#3a2311); }
+  /* 판에 위는 밝고 아래는 어두운 입체 + 안쪽 밝은 테 */
+  :is(#hud,#tr .cur .mini,#side > button,#side > #join,#menu,#guide,#news,#next) { background:var(--plate) !important;
+    box-shadow:inset 0 0 0 1.5px rgba(255,214,150,.16), inset 0 2px 0 rgba(255,222,160,.28), inset 0 -3px 0 rgba(0,0,0,.25), 0 4px 0 #1c1009, 0 8px 14px rgba(0,0,0,.3) !important; }
+  /* 게임 글씨: 크림색 + 짙은 외곽선 */
+  :is(#side > button,#menu button,#tr .cur .mini,#hud h1) { text-shadow:var(--ol) !important; letter-spacing:-.01em; }
+  #side > button,#menu button { color:#fff4dc !important; font-weight:900 !important; }
+  #tr .cur .mini { font-variant-numeric:tabular-nums; color:#fff4dc !important; font-weight:900 !important; font-size:15px !important; }
+  /* 화폐 칩: 아이콘을 칩 밖으로 크게, 오른쪽에 초록 + */
+  #tr .cur .mini { padding:3px 34px 3px 38px !important; min-height:36px !important; overflow:visible !important; }
+  #tr .cur .mini::before { left:-8px !important; width:40px !important; height:40px !important; filter:drop-shadow(0 2px 0 #1c1009); }
+  #tr .cur .mini::after { content:"+"; position:absolute; right:4px; top:50%; transform:translateY(-50%); width:24px; height:24px; border-radius:7px; display:grid; place-items:center;
+    background:linear-gradient(180deg,#8fd14a,#4f9a1e); border:2px solid #1c1009; box-shadow:inset 0 2px 0 rgba(255,255,255,.45), 0 2px 0 #1c1009; color:#fff; font:900 18px/1 system-ui; text-shadow:0 1.5px 0 #1c4a08; }
+  /* 오른쪽 버튼: 아이콘 크게·위로, 이름은 외곽선 글씨 */
+  #side > button::before { width:36px !important; height:36px !important; margin-top:-4px; filter:drop-shadow(0 2px 0 rgba(28,16,9,.8)) !important; }
+  #side > :is(#join,#qbtn.hot,.dot:first-of-type) { background:repeating-linear-gradient(0deg,rgba(0,0,0,.05) 0 2px,transparent 2px 9px), linear-gradient(180deg,#e0802c,#b4521a 60%,#963f12) !important; }
+  /* 아래 메뉴: 안 고른 칸은 살짝 죽이고, 고른 칸은 아이콘이 솟는다 */
+  #menu button:not(.on):not(#myegg)::before { filter:saturate(.75) brightness(.85); }
+  #menu button:not(#myegg) { transition:transform .15s; }
+  #menu button.on { background:linear-gradient(180deg,#8a5a30,#6b4426) !important; }
+  #menu button.on::before { transform:translateY(-6px) scale(1.18); transition:transform .2s cubic-bezier(.3,1.6,.5,1); filter:drop-shadow(0 3px 0 rgba(28,16,9,.8)); }
+  #menu button:not(.on) { color:#d9c59f !important; }
+  /* 누르면 꾹: 모든 판 버튼 같은 반응 */
+  :is(#side > button,#tr .cur .mini,#hud #medal):active { transform:translateY(3px) !important; box-shadow:inset 0 2px 0 rgba(255,222,160,.2), 0 1px 0 #1c1009 !important; }
+  #menu button:active { transform:translateY(2px) scale(.96) !important; }
+  /* 마을 이름판 메달: 동전처럼 두 겹 테 */
+  #hud #medal { background:radial-gradient(circle at 50% 35%,#f3b24a,#c97a22) !important; box-shadow:inset 0 0 0 3px #e9a23e, inset 0 0 0 4.5px #8a4f14, 0 3px 0 #1c1009 !important; }
+  /* 창이 열리면 뒤 마을을 어둡게(눈이 창에만) */
+  #c { transition:filter .2s; } body:has(> #sheet:not([hidden])) #c, body:has(> #card:not([hidden])) #c { filter:brightness(.5) saturate(.8); }
+  /* 행사(보스) 줄: 붉은 입체 판 */
+  #evbar,#evbar.camp,#evbar.boom,#bossbar { background:repeating-linear-gradient(0deg,rgba(0,0,0,.05) 0 2px,transparent 2px 9px), linear-gradient(180deg,#9a3a1c,#6e2714 60%,#5a1f10) !important; border:2.5px solid #1c1009 !important;
+    box-shadow:inset 0 0 0 1.5px rgba(255,190,140,.18), inset 0 2px 0 rgba(255,200,150,.3), 0 4px 0 #1c1009, 0 8px 14px rgba(0,0,0,.3) !important; color:#fff4dc !important; border-radius:14px !important; }
+  /* 창 제목판: 외곽선 글씨 */
+  :is(#sheet > [data-tab] > h2:first-of-type,#sheet .shophead > h2:first-of-type,dialog.box > h2:first-of-type) { color:#ffe2a0 !important; text-shadow:var(--ol) !important; background:linear-gradient(180deg,#6a4224,#4a2e19) !important; }
+</style>
 </head>
 <body>
 <canvas id="c"></canvas>
@@ -1299,6 +1400,13 @@
   window.loadTick = setInterval(() => { p.textContent = ++i > 12 ? '오래 걸린다. 새로 고쳐 봐라. 우가.' : lines[i % lines.length]; }, 1700);
 })();</script>
 
+<script>(() => { // 12-04 모션: 화면 들어오기 신호, 먹이·코인 톡
+  const go = () => { const l = document.getElementById('load'); if (!l || l.classList.contains('done')) { document.body.classList.add('entered'); return true; } };
+  addEventListener('DOMContentLoaded', () => { if (!go()) new MutationObserver((m, o) => go() && o.disconnect()).observe(document.getElementById('load'), { attributes:true }); });
+  const bump = el => el && new MutationObserver(() => { el.classList.remove('bump'); void el.offsetWidth; el.classList.add('bump'); }).observe(el, { childList:true, characterData:true, subtree:true });
+  addEventListener('DOMContentLoaded', () => { bump(document.getElementById('purse')); bump(document.getElementById('coinp'));
+  });
+})();</script>
 <header id="hud" class="box">
   <div id="medal" role="button" tabindex="0" aria-label="시대 보기"></div>
   <div>
