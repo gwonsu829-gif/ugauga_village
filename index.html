@@ -397,6 +397,7 @@
   #errand.hot { background:linear-gradient(180deg,#ffe08a,var(--gold)); border-color:var(--edge); }
   #wline { position:fixed; left:50%; bottom:calc(170px + var(--sb, 0px)); transform:translateX(-50%); z-index:5; margin:0; max-width:calc(100vw - 32px); padding:7px 14px; border-radius:16px; background:rgba(46,36,24,.82); color:#fff6e2; font-size:12.5px; font-weight:800; text-align:center; word-break:keep-all; pointer-events:none; }
   #wline[hidden] { display:none; }
+  #lquest { position:fixed; left:50%; top:calc(64px + env(safe-area-inset-top,0px)); transform:translateX(-50%); z-index:5; margin:0; max-width:calc(100vw - 32px); padding:6px 14px; border-radius:999px; background:rgba(60,40,90,.85); color:#ffe9fb; font-size:12px; font-weight:800; white-space:nowrap; pointer-events:none; } #lquest[hidden], body.sea #lquest { display:none; }
   #medal { cursor:pointer; }
   /* 마을 화면 배치(11-17, 사용자가 보낸 휴대폰 게임 화면처럼): 위 왼쪽 = 마을 배지·진행 / 위 오른쪽 = 재화 한 줄(먹이·코인) /
      오른쪽 가장자리 = 아이콘+이름 세로 줄(알 받기·상점·뽑기·미션·찾기·설정·익룡) / 왼쪽 아래 = 할 일 한 줄 + 족장 공지 / 맨 아래 = 큰 아이콘 메뉴 */
@@ -1453,6 +1454,7 @@
   <div id="chat" class="box" hidden><button class="x">닫기</button><b>마을 채팅</b><div id="clog"></div><p id="cnone" class="note">아직 아무도 말하지 않았어요.</p><form id="cform" hidden><input id="cin" maxlength="40" aria-label="채팅" placeholder="마을에 한마디 (40자)" autocomplete="off" enterkeyhint="send"><button>보내기</button></form><button id="cpin" class="ghost">PIN 넣고 채팅하기</button></div>
   <div id="aev" class="arrow job" hidden><i></i><span></span></div>
   <p id="wline" hidden></p>
+  <p id="lquest" hidden></p>
   <div id="walkside">
     <div id="saybox" hidden></div>
     <button id="spotact" class="ic" hidden></button>
@@ -1599,6 +1601,6 @@
   </div>
 </dialog>
 
-<script type="module" src="./app.js?v=9f3dbedb"></script>
+<script type="module" src="./app.js?v=0ce3cae8"></script>
 </body>
 </html>
