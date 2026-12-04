@@ -1429,8 +1429,14 @@
   #rmtray { display:flex; gap:6px; padding:4px 10px calc(10px + env(safe-area-inset-bottom)); overflow-x:auto; } #rmtray:empty { display:none; } #rmtray .note { color:#e8cfa8; margin:4px 0; }
   .rmit { flex:none; display:flex; flex-direction:column; align-items:center; gap:2px; min-width:84px; min-height:52px; padding:6px 10px; border-radius:12px; background:rgba(255,255,255,.08); border:1.5px solid rgba(242,177,52,.35); color:#ffe9c8; font-size:12.5px; }
   .rmit small { color:#d8bf98; font-size:11px; } .rmit.on { border-color:#7affc0; background:rgba(122,255,192,.16); } .rmit.none { opacity:.45; } .rmit.shop .mini { min-height:34px; margin-top:2px; }
+  /* 12-05 3차 자유 부족 */
+  .tflag { display:inline-block; width:13px; height:15px; background:var(--tc); clip-path:polygon(0 0,100% 18%,100% 82%,0 100%); vertical-align:-2px; box-shadow:inset 2px 0 0 #5a3a20; }
+  .tsw { display:flex; gap:8px; flex-wrap:wrap; padding:4px 0; } .tsw .tcol { width:36px; height:36px; min-height:36px; padding:0; border-radius:50%; background:var(--tc) !important; border:3px solid rgba(0,0,0,.35) !important; border-image:none !important; box-shadow:none !important; } .tsw .tcol.on { border-color:#fff !important; transform:scale(1.1); }
+  .tname { min-height:44px; padding:0 12px; border-radius:12px; border:1px solid rgba(255,255,255,.25); background:rgba(0,0,0,.3); color:#fff; font-size:16px; }
+  .tbtns { display:flex; gap:6px; flex-wrap:wrap; } .tbody { display:grid; gap:10px; }
+  .tbar { height:14px; border-radius:7px; background:rgba(0,0,0,.4); overflow:hidden; } .tbar i { display:block; height:100%; background:linear-gradient(90deg,#ff3a2a,#ffb02a); transition:width .4s; }
+  .brr .tsm { min-height:30px; padding:0 9px; margin-left:6px; font-size:11px; } .tlast { color:#ffd34a; }
 </style>
-
 </head>
 <body>
 <canvas id="c"></canvas>
@@ -1786,6 +1792,6 @@
   </div>
 </dialog>
 
-<script type="module" src="./app.js?v=a5ad6317"></script>
+<script type="module" src="./app.js?v=760e21ac"></script>
 </body>
 </html>
