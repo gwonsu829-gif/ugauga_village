@@ -538,7 +538,7 @@
   #seactl .sz { display:flex; gap:8px; } #seactl .sz button { width:44px; height:44px; min-height:44px; border-radius:50% !important; padding:0; font-size:22px; font-weight:900; }
   body.stickr #seactl { right:auto; left:max(14px, env(safe-area-inset-left,0px)); } body.sea #jumpb { display:none !important; }
   #seago { position:fixed; z-index:9; left:50%; bottom:calc(160px + env(safe-area-inset-bottom,0px)); transform:translateX(-50%); padding:12px 22px; font-size:16px; }
-  body.sea :is(#walkhint,#afood,#ajob,#aev,#wline,#chatb,#errand,#chat,#saybox,#hud,#news,#tr,#side,#menu,#next,#boss,#bossbar,#bwarn,#evbar) { display:none !important; }
+  body.sea :is(#walkhint,#afood,#ajob,#aev,#wline,#chatb,#errand,#chat,#saybox,#hud,#news,#tr,#side,#menu,#next,#bossbar,#evbar) { display:none !important; } body.sea:not(.seaboss) :is(#boss,#bwarn) { display:none !important; }
   #arena { position:fixed; inset:0; width:100vw; height:100vh; z-index:14; display:block; } #arena[hidden] { display:none; }
   body.arena :is(#hud,#news,#tr,#side,#menu,#next,#stick,#walkhint,#saybox,#guide,#gring,#garrow,#bossbar) { display:none !important; }
   #arhud { position:fixed; z-index:16; top:calc(12px + env(safe-area-inset-top,0px)); left:50%; transform:translateX(-50%); width:min(560px,calc(100vw - 20px)); display:grid; grid-template-columns:1fr 1fr; gap:10px; pointer-events:none; }
@@ -1757,6 +1757,6 @@
   </div>
 </dialog>
 
-<script type="module" src="./app.js?v=7c54187d"></script>
+<script type="module" src="./app.js?v=b720d355"></script>
 </body>
 </html>
