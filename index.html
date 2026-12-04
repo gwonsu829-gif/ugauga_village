@@ -526,9 +526,9 @@
   #annc .end { display:flex; gap:8px; justify-content:flex-end; padding:0 18px; } #annc .end button { min-height:44px; } #ango { background:linear-gradient(180deg,#ffb02a,#ff5a1a); color:#2a0e04; }
   #annc[open] { animation:sheetup .45s cubic-bezier(.2,1.25,.4,1); }
   /* 11-26 대결 무대·보스전 */
-  #seaw { position:fixed; inset:0; width:100vw; height:100vh; display:block; touch-action:none; } /* 11-29 바닷속 마을 */
+  #seaw, #snoww { position:fixed; inset:0; width:100vw; height:100vh; display:block; touch-action:none; } /* 11-29 바닷속 마을 */
   #seahud { position:fixed; z-index:7; top:calc(62px + env(safe-area-inset-top,0px)); left:50%; transform:translateX(-50%); display:grid; gap:4px; justify-items:center; text-align:center; padding:8px 14px; width:max-content; max-width:min(520px,calc(100vw - 24px)); }
-  #seahud b { font-size:16px; } #seahud small { font-size:12px; opacity:.85; } #seahud[hidden], #seago[hidden], #seaev[hidden], #seamap[hidden], #seactl[hidden] { display:none; }
+  #seahud b { font-size:16px; } #seahud small { font-size:12px; opacity:.85; } #seahud[hidden], #seago[hidden], #snowgo[hidden], #seaev[hidden], #seamap[hidden], #seactl[hidden] { display:none; }
   #sdeco { position:fixed; z-index:20; left:50%; bottom:calc(16px + env(safe-area-inset-bottom,0px)); transform:translateX(-50%); width:min(360px,calc(100vw - 20px)); display:grid; gap:8px; padding:12px 14px; }
   #sdeco small { font-size:12px; opacity:.85; } #sdeco .sw { display:grid; grid-template-columns:repeat(8,1fr); gap:6px; } #sdeco .sw button { aspect-ratio:1; min-height:0; padding:0; border-radius:50% !important; border:3px solid transparent !important; border-image:none !important; } #sdeco .sw button.on { border-color:#ffe08a !important; box-shadow:0 0 0 2px #7a4a12; }
   #sdeco .on4 { display:grid; grid-template-columns:1fr 1fr; gap:6px; } #sdeco .on4 .on { outline:3px solid #ffe08a; } #sdeco .row2 { display:grid; grid-template-columns:1fr 1.4fr; gap:8px; }
@@ -547,7 +547,7 @@
   #seactl > button:active { transform:translateY(3px); box-shadow:0 1px 0 #07384a; } #seactl #sdash { width:82px; height:82px; background:radial-gradient(circle at 35% 30%, #ffd86a, #e0841a 70%) !important; box-shadow:0 4px 0 #8a4a0a, 0 6px 14px rgba(0,0,0,.35); } #seactl #sdash.cd { filter:grayscale(.7) brightness(.8); }
   #seactl .sz { display:flex; gap:8px; } #seactl .sz button { width:44px; height:44px; min-height:44px; border-radius:50% !important; padding:0; font-size:22px; font-weight:900; }
   body.stickr #seactl { right:auto; left:max(14px, env(safe-area-inset-left,0px)); } body.sea #jumpb { display:none !important; }
-  #seago { position:fixed; z-index:9; left:50%; bottom:calc(160px + env(safe-area-inset-bottom,0px)); transform:translateX(-50%); padding:12px 22px; font-size:16px; }
+  #seago, #snowgo { position:fixed; z-index:9; left:50%; bottom:calc(160px + env(safe-area-inset-bottom,0px)); transform:translateX(-50%); padding:12px 22px; font-size:16px; }
   body.sea :is(#walkhint,#afood,#ajob,#aev,#wline,#chatb,#errand,#chat,#saybox,#hud,#news,#tr,#side,#menu,#next,#bossbar,#evbar) { display:none !important; } body.sea:not(.seaboss) :is(#boss,#bwarn) { display:none !important; }
   #arena { position:fixed; inset:0; width:100vw; height:100vh; z-index:14; display:block; } #arena[hidden] { display:none; }
   body.arena :is(#hud,#news,#tr,#side,#menu,#next,#stick,#walkhint,#saybox,#guide,#gring,#garrow,#bossbar) { display:none !important; }
@@ -1436,7 +1436,14 @@
   .tbtns { display:flex; gap:6px; flex-wrap:wrap; } .tbody { display:grid; gap:10px; }
   .tbar { height:14px; border-radius:7px; background:rgba(0,0,0,.4); overflow:hidden; } .tbar i { display:block; height:100%; background:linear-gradient(90deg,#ff3a2a,#ffb02a); transition:width .4s; }
   .brr .tsm { min-height:30px; padding:0 9px; margin-left:6px; font-size:11px; } .tlast { color:#ffd34a; }
+  /* 12-05 4차 눈꽃 고원·시즌 이야기 */
+  body.snow #seactl > button { background:radial-gradient(circle at 35% 30%, #e4f6ff, #4f86c0 70%) !important; box-shadow:0 4px 0 #24486e, 0 6px 14px rgba(0,0,0,.35); } body.snow #seactl #sdn.cd { filter:grayscale(.7) brightness(.85); }
+  .zpity.story { border-color:#6aa9d8; background:rgba(120,180,230,.12); } .zpity.story.done { opacity:.85; }
+  .stsay { margin:4px 0 2px; padding:8px 10px; border-radius:10px; background:rgba(99,55,20,.08); border-left:3px solid #b07a3a; } .stsay em { font-style:normal; font-size:11px; font-weight:800; color:#a0521a; } .stsay p { margin:2px 0 0; font-size:13px; line-height:1.45; color:#3e2410; word-break:keep-all; }
+  .stg { display:grid; grid-template-columns:1fr auto; gap:0 8px; align-items:baseline; margin-top:4px; padding:0; background:none !important; border:0 !important; box-shadow:none !important; text-align:left; color:#4a2c12; font-size:12.5px; font-weight:700; min-height:0; }
+  .stg i { grid-column:1 / -1; margin-top:3px !important; } .stg.ok span { color:#2e7d32; } .stg.go span { color:#1f5f99; text-decoration:underline; text-underline-offset:3px; } .zpity .stok { color:#2e7d32 !important; font-weight:700; }
 </style>
+
 </head>
 <body>
 <canvas id="c"></canvas>
@@ -1555,7 +1562,7 @@
     <div id="hoodlist" class="hoods"></div>
   </div>
   <div data-tab="quest">
-    <div id="season"></div><div id="wgoal"></div>
+    <div id="story"></div><div id="season"></div><div id="wgoal"></div>
     <h2>부족 의뢰</h2><p class="note" id="qrn" style="white-space:pre-line"></p><div id="qreq"></div>
     <h2>오늘 미션</h2>
     <p class="note" id="qsn"></p>
@@ -1742,7 +1749,7 @@
   <p class="note setlinks"><a href="./privacy.html" target="_blank" rel="noopener">개인정보처리방침</a> · <button id="delacc" class="linkb" hidden>계정 삭제</button></p>
 </dialog>
 
-<div id="seahud" class="box" hidden></div><p id="seaev" class="box" hidden></p><canvas id="seamap" width="240" height="240" hidden></canvas><p id="sealeg" hidden><i style="background:#7dff9a"></i>먹이 <i style="background:#ffb627"></i>보물 <i style="background:#7af3ff"></i>이벤트 <i style="background:#ffd34a"></i>내 집</p><div id="seaarr" hidden>▲</div><div id="seactl" hidden><div class="sz"><button id="szin" aria-label="확대">+</button><button id="szout" aria-label="축소">−</button></div><button id="sup">위로</button><button id="sdash">돌진</button><button id="sdn">아래로</button></div><button id="seago" hidden>바닷속 마을로 들어가기</button>
+<div id="seahud" class="box" hidden></div><p id="seaev" class="box" hidden></p><canvas id="seamap" width="240" height="240" hidden></canvas><p id="sealeg" hidden><i style="background:#7dff9a"></i>먹이 <i style="background:#ffb627"></i>보물 <i style="background:#7af3ff"></i>이벤트 <i style="background:#ffd34a"></i>내 집</p><div id="seaarr" hidden>▲</div><div id="seactl" hidden><div class="sz"><button id="szin" aria-label="확대">+</button><button id="szout" aria-label="축소">−</button></div><button id="sup">위로</button><button id="sdash">돌진</button><button id="sdn">아래로</button></div><button id="seago" hidden>바닷속 마을로 들어가기</button><button id="snowgo" hidden>눈꽃 고원으로 들어가기</button>
 <canvas id="arena" hidden></canvas><div id="arhud" hidden></div><div id="pops"></div>
 <div id="bossbar" hidden><b>보스 출현!</b> <span class="bossname">멸망의 용암 군주</span> <em id="bossleft"></em> <button id="bossgo">보스전 가기</button></div>
 <div id="boss" hidden><div class="bh"><b class="bossname">멸망의 용암 군주</b><span id="bhpt"></span><i><u id="bhp"></u></i></div><div id="btop"></div>
@@ -1792,6 +1799,6 @@
   </div>
 </dialog>
 
-<script type="module" src="./app.js?v=760e21ac"></script>
+<script type="module" src="./app.js?v=1e39acf7"></script>
 </body>
 </html>
