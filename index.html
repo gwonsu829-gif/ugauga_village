@@ -1387,6 +1387,18 @@
   #ctiles > a { box-shadow:none !important; outline:0 !important; } /* '인스타' 칸에만 검은 선이 생기던 것 */
   #zrbtns, dialog.box .end { background:linear-gradient(rgba(241,223,181,0), #f1dfb5 30%) !important; } /* 창 바닥 버튼 줄이 창 색과 달라 띠처럼 보이던 것 */
   body:has(#guide:not([hidden])) :is(#news,#next) { visibility:hidden; } /* 족장 안내가 소식 줄 위에 겹쳐 보이던 것 */
+
+  /* ── 12-04 밤 휴대폰 비율: 먹이·코인 칩이 마을판보다 훨씬 크던 것 → 마을판 높이에 맞춰 작게 ── */
+  @media (max-width:600px) {
+    #tr .cur .mini { min-height:30px !important; font-size:13.5px !important; padding:2px 30px 2px 32px !important; }
+    #tr .cur .mini::before { width:32px !important; height:32px !important; left:-6px !important; }
+    #tr .cur .mini::after { width:21px !important; height:21px !important; font-size:15px !important; right:3px !important; }
+    #tr .cur { gap:5px !important; } #online { font-size:11px !important; padding:1px 6px !important; }
+    #hud h1 { font-size:16px !important; } #hud p { font-size:10.5px !important; }
+    #todayb { min-height:40px !important; padding:0 12px !important; }
+  }
+  #sheet .hood span { color:#8a4a12 !important; } /* 12-04: 동네 대항 점수가 노란 글씨라 양피지에서 안 보이던 것 */
+  .arrow span { color:#fff4dc !important; } /* 12-04: 화면 가장자리 화살표 이름(부탁 집·황금알)이 짙은 판에 짙은 글씨라 안 보이던 것 */
   #down { position:fixed; z-index:60; left:12px; right:12px; top:calc(env(safe-area-inset-top,0px) + 92px); max-width:520px; margin:0 auto; display:grid; grid-template-columns:1fr auto; gap:2px 8px; align-items:start;
     padding:10px 12px; background:#f3e6c8; color:#2b1a0e; border:2.5px solid #2b1a0e; border-radius:12px; box-shadow:0 4px 0 #1c1009, 0 10px 20px rgba(0,0,0,.35); font-size:13px; line-height:1.45; }
   #down b { font-family:var(--head); font-size:15px; color:#9a3a1c; } #down span { grid-column:1; } #down .x { grid-row:1 / span 2; grid-column:2; position:static !important; margin:0 !important; }
@@ -1745,6 +1757,6 @@
   </div>
 </dialog>
 
-<script type="module" src="./app.js?v=630f4c99"></script>
+<script type="module" src="./app.js?v=7c54187d"></script>
 </body>
 </html>
