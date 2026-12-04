@@ -1398,6 +1398,14 @@
     #todayb { min-height:40px !important; padding:0 12px !important; }
   }
   #sheet .hood span { color:#8a4a12 !important; } /* 12-04: 동네 대항 점수가 노란 글씨라 양피지에서 안 보이던 것 */
+  /* 12-04 편의: 수량 고르기·여러 번 깨기·여러 마리 고르기 */
+  .qty { display:flex; align-items:center; justify-content:center; gap:4px; margin:4px 0 6px; } .qty b { min-width:24px; text-align:center; font-size:15px; color:#2b1a0e; }
+  .qty .qb::before, .qty .qb::after { display:none !important; content:none !important; } .qty .qb { background:#4a2e19 !important; color:#ffe2a0 !important; border:2px solid #2b1a0e !important; border-image:none !important; box-shadow:0 2px 0 #1c1009 !important; text-shadow:none !important; } .qty .qb:disabled { opacity:.35; }
+  .qty .qb { min-height:30px !important; height:30px; min-width:30px; padding:0 8px !important; border-radius:9px !important; font-size:15px !important; } .qty .qm { font-size:12px !important; padding:0 7px !important; }
+  .dqty { display:flex; flex-direction:column; align-items:stretch; gap:2px; }
+  .zeggbtns { display:flex; gap:6px; } .zeggbtns > button { flex:1; }
+  .zfreebar { display:flex; flex-wrap:wrap; align-items:center; gap:6px; margin:0 0 8px; padding:8px; border-radius:12px; background:rgba(43,26,14,.08); } .zfreebar b { flex:1 1 100%; font-size:13px; color:#2b1a0e; }
+  .zcard.zsel { cursor:pointer; } .zcard.zsel.off { opacity:.45; } .zcard .ztick { position:absolute; top:6px; right:6px; width:26px; height:26px; border-radius:50%; border:2.5px solid #2b1a0e; background:#fff8e8; display:grid; place-items:center; font-weight:900; color:#2f8a1e; } .zcard.zsel.pick .ztick { background:#8fd14a; color:#fff; }
   .arrow span { color:#fff4dc !important; } /* 12-04: 화면 가장자리 화살표 이름(부탁 집·황금알)이 짙은 판에 짙은 글씨라 안 보이던 것 */
   #down { position:fixed; z-index:60; left:12px; right:12px; top:calc(env(safe-area-inset-top,0px) + 92px); max-width:520px; margin:0 auto; display:grid; grid-template-columns:1fr auto; gap:2px 8px; align-items:start;
     padding:10px 12px; background:#f3e6c8; color:#2b1a0e; border:2.5px solid #2b1a0e; border-radius:12px; box-shadow:0 4px 0 #1c1009, 0 10px 20px rgba(0,0,0,.35); font-size:13px; line-height:1.45; }
@@ -1757,6 +1765,6 @@
   </div>
 </dialog>
 
-<script type="module" src="./app.js?v=b720d355"></script>
+<script type="module" src="./app.js?v=ea37d7e0"></script>
 </body>
 </html>
