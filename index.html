@@ -1380,7 +1380,18 @@
     box-shadow:inset 0 0 0 1.5px rgba(255,190,140,.18), inset 0 2px 0 rgba(255,200,150,.3), 0 4px 0 #1c1009, 0 8px 14px rgba(0,0,0,.3) !important; color:#fff4dc !important; border-radius:14px !important; }
   /* 창 제목판: 외곽선 글씨 */
   :is(#sheet > [data-tab] > h2:first-of-type,#sheet .shophead > h2:first-of-type,dialog.box > h2:first-of-type) { color:#ffe2a0 !important; text-shadow:var(--ol) !important; background:linear-gradient(180deg,#6a4224,#4a2e19) !important; }
+
+  /* ── 12-04 밤 버그 고침(피그마 덧칠 뒤) ── */
+  #next b { background:none !important; color:#fff4dc !important; text-shadow:var(--ol); } /* '다음 할 일' 본문에 형광펜 띠가 칠해지던 것 */
+  #gstep { white-space:nowrap; flex:none; } /* 족장 안내 '1 / 1'이 세로로 깨지던 것 */
+  #ctiles > a { box-shadow:none !important; outline:0 !important; } /* '인스타' 칸에만 검은 선이 생기던 것 */
+  #zrbtns, dialog.box .end { background:linear-gradient(rgba(241,223,181,0), #f1dfb5 30%) !important; } /* 창 바닥 버튼 줄이 창 색과 달라 띠처럼 보이던 것 */
+  body:has(#guide:not([hidden])) :is(#news,#next) { visibility:hidden; } /* 족장 안내가 소식 줄 위에 겹쳐 보이던 것 */
+  #down { position:fixed; z-index:60; left:12px; right:12px; top:calc(env(safe-area-inset-top,0px) + 92px); max-width:520px; margin:0 auto; display:grid; grid-template-columns:1fr auto; gap:2px 8px; align-items:start;
+    padding:10px 12px; background:#f3e6c8; color:#2b1a0e; border:2.5px solid #2b1a0e; border-radius:12px; box-shadow:0 4px 0 #1c1009, 0 10px 20px rgba(0,0,0,.35); font-size:13px; line-height:1.45; }
+  #down b { font-family:var(--head); font-size:15px; color:#9a3a1c; } #down span { grid-column:1; } #down .x { grid-row:1 / span 2; grid-column:2; position:static !important; margin:0 !important; }
 </style>
+
 </head>
 <body>
 <canvas id="c"></canvas>
@@ -1734,6 +1745,6 @@
   </div>
 </dialog>
 
-<script type="module" src="./app.js?v=0ce3cae8"></script>
+<script type="module" src="./app.js?v=630f4c99"></script>
 </body>
 </html>
