@@ -466,18 +466,18 @@
   @keyframes holo { 0%,30% { transform:translateX(-60%); } 70%,100% { transform:translateX(60%); } }
   .zcard canvas.p3, .zdex canvas.p3 { animation:p3in .5s ease-out; } @keyframes p3in { from { opacity:.3; transform:scale(.94); } }
   .zdexbar { position:relative; height:12px; border-radius:6px; background:rgba(0,0,0,.25); overflow:hidden; margin:2px 0 8px; } .zdexbar i { position:absolute; inset:0 auto 0 0; width:var(--p); background:linear-gradient(90deg,#7fd06a,#ffd36a); box-shadow:0 0 8px #ffd36a; }
-  #zbody .zdex { grid-template-columns:repeat(3,1fr); gap:8px; } #zbody .zdex div { position:relative; padding:6px 4px 7px; border-radius:14px; border:2px solid color-mix(in srgb,var(--tc,#c8c8c8) 70%,transparent); background:radial-gradient(circle at 50% 40%,rgba(255,255,255,.22),rgba(0,0,0,.12) 75%); font-size:11.5px; font-weight:800; animation:zup .35s both; animation-delay:calc(min(var(--i,0),18) * 22ms); }
+  :is(#zbody,#dexall) .zdex { grid-template-columns:repeat(3,1fr); gap:8px; } :is(#zbody,#dexall) .zdex div { position:relative; padding:6px 4px 7px; border-radius:14px; border:2px solid color-mix(in srgb,var(--tc,#c8c8c8) 70%,transparent); background:radial-gradient(circle at 50% 40%,rgba(255,255,255,.22),rgba(0,0,0,.12) 75%); font-size:11.5px; font-weight:800; animation:zup .35s both; animation-delay:calc(min(var(--i,0),18) * 22ms); }
   /* 12-05 1차: 도감 보상·무리 칸·보스 순위·분노 */
   .zdexrw { display:grid; grid-template-columns:repeat(5,1fr); gap:6px; margin:8px 0; } .zdexrw button, .zdexgrp button { display:flex; flex-direction:column; align-items:center; gap:1px; padding:7px 2px; min-height:0; border-radius:12px; font-size:12px; line-height:1.2; }
   .zdexrw button em { font-style:normal; font-size:9.5px; opacity:.8; } .zdexrw button small, .zdexgrp button small { font-size:10px; } .zdexrw .can, .zdexgrp .can { box-shadow:0 0 0 2px #ffd34a, 0 0 14px rgba(255,211,74,.5); } .zdexrw .done, .zdexgrp .done { opacity:.55; }
   .zdexrw button, .zdexgrp button { border-image:none !important; border:2px solid #b48a4a !important; border-radius:12px !important; background:rgba(255,248,230,.9) !important; color:#3a2210 !important; box-shadow:none !important; padding:6px 2px !important; min-height:0 !important; height:auto !important; width:auto !important; font-family:inherit !important; text-shadow:none !important; }
   .zdexrw button.can, .zdexgrp button.can { background:linear-gradient(180deg,#ffe38a,#f0b43c) !important; border-color:#a8701c !important; } .zdexgrp button { border-color:var(--gc) !important; } .zdexrw button::after, .zdexgrp button::after { display:none !important; } .zdexrw button:disabled:not(.done), .zdexgrp button:disabled:not(.done) { opacity:1 !important; filter:none !important; }
   .zdexgrp { display:grid; grid-template-columns:repeat(3,1fr); gap:6px; margin:0 0 10px; } .zdexgrp button { border:2px solid var(--gc); }
-  #zbody .zdex .zdexh { grid-column:1/-1; margin:8px 0 0; padding:4px 10px; border-radius:10px; font-size:14px; background:color-mix(in srgb,var(--gc,#ffd34a) 30%,transparent); border-left:5px solid var(--gc,#ffd34a); }
+  :is(#zbody,#dexall) .zdex .zdexh { grid-column:1/-1; margin:8px 0 0; padding:4px 10px; border-radius:10px; font-size:14px; background:color-mix(in srgb,var(--gc,#ffd34a) 30%,transparent); border-left:5px solid var(--gc,#ffd34a); }
   .brank { display:grid; gap:10px; } .brk { padding:10px 12px; border-radius:14px; border:2px solid var(--sc); background:color-mix(in srgb,var(--sc) 14%,rgba(0,0,0,.25)); display:grid; gap:4px; } .brk > b { color:var(--sc); font-size:15px; }
   .brr { display:grid; grid-template-columns:24px 1fr auto; gap:6px; align-items:center; font-size:13px; } .brr em { font-style:normal; font-weight:800; text-align:center; } .brr small { opacity:.8; font-size:11px; } .brr.me { color:#ffd34a; font-weight:800; }
   body.bossrage #boss, body.bossrage #bossbar { animation:rage .8s ease-in-out infinite alternate; } @keyframes rage { to { box-shadow:0 0 0 3px #ff2a1a, 0 0 28px rgba(255,40,20,.75); } }
-  #zbody .zdex canvas { width:108%; margin:-6px -4% -4px; } .zdex div em { position:absolute; top:4px; left:6px; font-style:normal; font-size:10px; opacity:.7; } .zdex div small { color:var(--tc); font-size:10px; letter-spacing:-1px; }
+  :is(#zbody,#dexall) .zdex canvas { width:108%; margin:-6px -4% -4px; } .zdex div em { position:absolute; top:4px; left:6px; font-style:normal; font-size:10px; opacity:.7; } .zdex div small { color:var(--tc); font-size:10px; letter-spacing:-1px; }
   .zdex div.no { border-style:dashed; background:rgba(0,0,0,.12); } .zdex div.no canvas { filter:brightness(0) opacity(.5); } .zdex div.no span::after { content:''; }
   @media (prefers-reduced-motion: reduce) { .zcard::after { animation:none !important; } }
 
@@ -1577,6 +1577,16 @@
   #lk .lkg.r1 { background:#3f9a4a; } #lk .lkg.r2 { background:#2f7fd0; } #lk .lkg.r3 { background:#d89a12; }
   #lknote { margin:0 0 4px; text-align:center; color:#a0441a; font-weight:800; min-height:0; } #lknote:empty { display:none; }
   #lk .lkgacha { display:block; margin:0 auto 6px; min-height:36px; padding:0 14px; font-size:13px; font-weight:900; border-radius:999px !important; background:linear-gradient(#ffd86a,#e0841a) !important; color:#3a2317 !important; border:2px solid #3a2317 !important; -webkit-text-stroke:0 !important; text-shadow:none !important; }
+  /* 12-05 산책 버튼을 홈 오른쪽 아래에 크게 */
+  #walkgo { position:fixed; right:10px; bottom:calc(218px + var(--sb)); z-index:3; width:84px; height:84px; padding:0; border-radius:48% 52% 51% 49% / 53% 47% 53% 47%;
+    display:flex; flex-direction:column; align-items:center; justify-content:flex-end; gap:0; padding-bottom:7px; font-size:15px; font-weight:900; color:#fff;
+    background:radial-gradient(circle at 50% 30%,#8be06a,#3f9e2c 70%); border:3px solid #2f5a17; box-shadow:inset 0 -6px 0 rgba(0,0,0,.22), inset 0 3px 0 rgba(255,255,255,.35), 0 5px 0 #24440f, 0 8px 16px rgba(0,0,0,.35);
+    -webkit-text-stroke:3px #24440f; paint-order:stroke fill; animation:wgbob 2.4s cubic-bezier(.34,1.56,.64,1) infinite; }
+  #walkgo::before { content:""; width:44px; height:44px; background:url(./ui/walk.webp) center/contain no-repeat; margin-bottom:-2px; }
+  #walkgo:active { transform:scale(.92); }
+  #card #cwalk#cwalk { background:radial-gradient(circle at 50% 30%,#8be06a,#3f9e2c 75%) !important; border-color:#2f5a17 !important; color:#fff !important; -webkit-text-stroke:3px #24440f; paint-order:stroke fill; box-shadow:0 0 0 3px #b9f59a, 0 4px 0 #24440f !important; }
+  @keyframes wgbob { 0%,100% { transform:translateY(0) } 50% { transform:translateY(-5px) } }
+  body.walking #walkgo, body.intro #walkgo, body.shoot #walkgo, body:has(#sheet:not([hidden])) #walkgo, body:has(#card:not([hidden])) #walkgo, body:has(dialog[open]) #walkgo { display:none !important; }
 </style>
 
 </head>
@@ -1622,6 +1632,7 @@
 <div id="toast"></div>
 <div id="evbar" hidden><span></span><button class="dark"></button></div>
 <div id="mini" class="box" hidden><i id="mbob"></i><img id="mfish" alt="" hidden><b id="mt"></b><p id="mp"></p><button id="mb"></button><button id="mx" class="ghost">그만하기</button></div>
+<button id="walkgo" title="내 족장과 공룡을 데리고 마을 걷기">산책</button>
 <div id="side">
   <button id="join" class="ic">알 받기</button>
   <button id="myegg" class="mini ic">내 알</button>
@@ -1668,6 +1679,8 @@
   </div>
   <div data-tab="dex">
     <h2>공룡 도감</h2>
+    <div id="dexall" class="zdexwrap"></div>
+    <h2 class="gap">알에서 나오는 공룡</h2>
     <p>알에서 나오는 공룡은 열 가지예요. 어떤 공룡이 나올지는 아이디마다 정해져 있어요. 인도미누스 렉스·모사사우루스는 특별한 알에서만 나와요. 아주 드물게 황금빛이나 무지갯빛 공룡이 태어나기도 해요.</p>
     <div id="dex"></div>
     <h2 class="gap">고대어 도감</h2>
@@ -1941,6 +1954,6 @@
   </div>
 </dialog>
 
-<script type="module" src="./app.js?v=aedc17ef"></script>
+<script type="module" src="./app.js?v=e2ee50e0"></script>
 </body>
 </html>
