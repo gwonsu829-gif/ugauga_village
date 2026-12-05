@@ -1578,15 +1578,16 @@
   #lknote { margin:0 0 4px; text-align:center; color:#a0441a; font-weight:800; min-height:0; } #lknote:empty { display:none; }
   #lk .lkgacha { display:block; margin:0 auto 6px; min-height:36px; padding:0 14px; font-size:13px; font-weight:900; border-radius:999px !important; background:linear-gradient(#ffd86a,#e0841a) !important; color:#3a2317 !important; border:2px solid #3a2317 !important; -webkit-text-stroke:0 !important; text-shadow:none !important; }
   /* 12-05 산책 버튼을 홈 오른쪽 아래에 크게 */
-  #walkgo { position:fixed; right:10px; bottom:calc(218px + var(--sb)); z-index:3; width:84px; height:84px; padding:0; border-radius:48% 52% 51% 49% / 53% 47% 53% 47%;
-    display:flex; flex-direction:column; align-items:center; justify-content:flex-end; gap:0; padding-bottom:7px; font-size:15px; font-weight:900; color:#fff;
+  #walkgo { position:fixed; right:10px; bottom:calc(64px + var(--sb)); z-index:3; width:70px; height:70px; /* 12-05 사용자 '산책 버튼이 UI를 가린다': 작은 폰에서 더보기를 덮어서 → 족장 소식 줄 오른쪽 빈자리로 */ padding:0; border-radius:48% 52% 51% 49% / 53% 47% 53% 47%;
+    display:flex; flex-direction:column; align-items:center; justify-content:flex-end; gap:0; padding-bottom:6px; font-size:13px; font-weight:900; color:#fff;
     background:radial-gradient(circle at 50% 30%,#8be06a,#3f9e2c 70%); border:3px solid #2f5a17; box-shadow:inset 0 -6px 0 rgba(0,0,0,.22), inset 0 3px 0 rgba(255,255,255,.35), 0 5px 0 #24440f, 0 8px 16px rgba(0,0,0,.35);
     -webkit-text-stroke:3px #24440f; paint-order:stroke fill; animation:wgbob 2.4s cubic-bezier(.34,1.56,.64,1) infinite; }
-  #walkgo::before { content:""; width:44px; height:44px; background:url(./ui/walk.webp) center/contain no-repeat; margin-bottom:-2px; }
+  #walkgo::before { content:""; width:36px; height:36px; background:url(./ui/walk.webp) center/contain no-repeat; margin-bottom:-2px; }
   #walkgo:active { transform:scale(.92); }
   #card #cwalk#cwalk { background:radial-gradient(circle at 50% 30%,#8be06a,#3f9e2c 75%) !important; border-color:#2f5a17 !important; color:#fff !important; -webkit-text-stroke:3px #24440f; paint-order:stroke fill; box-shadow:0 0 0 3px #b9f59a, 0 4px 0 #24440f !important; }
   @keyframes wgbob { 0%,100% { transform:translateY(0) } 50% { transform:translateY(-5px) } }
-  body.walking #walkgo, body.intro #walkgo, body.shoot #walkgo, body:has(#sheet:not([hidden])) #walkgo, body:has(#card:not([hidden])) #walkgo, body:has(dialog[open]) #walkgo { display:none !important; }
+  body.walking #walkgo, body.intro #walkgo, body.shoot #walkgo, body:has(#sheet:not([hidden])) #walkgo, body:has(#card:not([hidden])) #walkgo, body:has(dialog[open]) #walkgo, body:has(#news.open) #walkgo { display:none !important; }
+  @media (max-width:600px) { body:not(.walking) #next#next#next { right:86px !important; } } /* 지금 할 일 카드는 산책 버튼 자리만큼 비켜 준다 */
 </style>
 </head>
 <body>
@@ -1953,6 +1954,6 @@
   </div>
 </dialog>
 
-<script type="module" src="./app.js?v=2be1eb92"></script>
+<script type="module" src="./app.js?v=57138ec5"></script>
 </body>
 </html>
