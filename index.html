@@ -1482,7 +1482,7 @@
   @media (max-width:600px) and (prefers-reduced-motion:reduce) { #next > i { animation:none; } }
   /* ── 12-05 5차 2단계: 할 일 한 목록 · 업데이트 소식 카드 (양피지 시트) ── */
   #today#today#today, #nws#nws#nws { width:min(94vw,400px); max-height:84vh; padding:38px 14px 14px; border:0 !important; border-radius:0 !important; box-shadow:0 12px 25px #160c0866 !important; background:none !important; color:#4a2a10;
-    border-image:url('./ui/kit/sheet.webp') 70 40 40 40 fill / 30px 18px 18px 18px !important; animation:nup .22s ease-out; }
+    border-image:url('./ui/kit/sheet.webp') 70 40 40 40 fill / 30px 18px 18px 18px !important; animation:nup .32s var(--spring); }
   #today::backdrop, #nws::backdrop { background:rgba(20,12,4,.5); }
   @keyframes nup { from { opacity:0; translate:0 8px; } }
   #today#today#today h2 { margin:0; font:400 19px var(--head); color:#4a2a10; } #today#today#today #todaynote { margin:2px 0 8px; font-size:12px; color:#7a5530; }
@@ -1538,7 +1538,24 @@
     #seactl#seactl#seactl .sz { gap:6px; } #seactl#seactl#seactl .sz button { width:40px; height:40px; min-height:40px; }
     #walkside#walkside#walkside #walkend { min-height:36px; font-size:12px; }
   }
+  /* ── 12-05 5차 손맛(소복 참고, 방법만): 손으로 그린 듯 살짝 찌그러진 모서리 · 3겹 그림자 · 살짝 넘쳤다 돌아오는 곡선 하나로 통일 · 누름 0.07초 ── */
+  :root { --spring:cubic-bezier(.34,1.56,.64,1); --ease-spring:var(--spring); --motion-press:70ms;
+    --wob1:14px 20px 17px 16px / 19px 15px 18px 14px; --wob2:19px 14px 20px 15px / 15px 20px 14px 18px; --wob3:16px 18px 14px 20px / 18px 14px 19px 16px;
+    --wobo:48% 52% 51% 49% / 53% 47% 53% 47%; --wobo2:52% 48% 47% 53% / 47% 53% 49% 51%;
+    --sh3:inset 0 -4px 0 rgba(0,0,0,.22), inset 0 3px 0 rgba(255,255,255,.24), 0 3px 0 rgba(31,20,12,.3);
+    --sh3p:inset 0 -2px 0 rgba(0,0,0,.22), inset 0 2px 0 rgba(255,255,255,.18), 0 1px 0 rgba(31,20,12,.3); }
+  :is(#ctiles,#cshare) > button, #bagtabs .chip, #todaylist .trow, #seahud .sb, #nwsx, .dslot, .eslot, #toast p { border-radius:var(--wob1) !important; }
+  :is(#ctiles,#cshare) > button:nth-child(3n+2), #bagtabs .chip:nth-child(3n+2), #todaylist .trow:nth-child(3n+2), #seahud .sb:nth-child(2n), .dslot:nth-child(3n+2), .eslot:nth-child(3n+2) { border-radius:var(--wob2) !important; }
+  :is(#ctiles,#cshare) > button:nth-child(3n), #bagtabs .chip:nth-child(3n), #todaylist .trow:nth-child(3n), .dslot:nth-child(3n), .eslot:nth-child(3n) { border-radius:var(--wob3) !important; }
+  #seactl#seactl > button { border-radius:var(--wobo) !important; } #seactl#seactl > button:nth-of-type(2n) { border-radius:var(--wobo2) !important; }
+  :is(#ctiles,#cshare) > button, #bagtabs .chip, #seahud .sb { border:2px solid #3a2317 !important; }
+  :is(#ctiles,#cshare) > button, #bagtabs .chip, #todaylist .trow, #seahud .sb, #seactl#seactl > button { box-shadow:var(--sh3) !important; transition:transform 70ms ease-out, translate 70ms ease-out, box-shadow 70ms ease-out !important; }
+  :is(#ctiles,#cshare) > button:active, #bagtabs .chip:active, #todaylist .trow:active, #seahud .sb:active, #seactl#seactl > button:active { translate:0 2px; box-shadow:var(--sh3p) !important; }
+  :is(#sheet:not([hidden]),#card:not([hidden]),dialog.box[open],#intro:not([hidden]) > .box) { animation:panelIn .34s var(--spring) both; }
+  #toast p { animation-timing-function:var(--spring) !important; }
+  #side > button, #menu button { transition-duration:70ms !important; }
 </style>
+
 </head>
 <body>
 <canvas id="c"></canvas>
