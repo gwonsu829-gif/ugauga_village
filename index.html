@@ -1571,6 +1571,12 @@
   #lk .lksw.on { outline:3px solid #ff9a1a; outline-offset:2px; } #lk .lkch.on { background:#ffb23a !important; }
   #lk .lkch, #lk .two button { -webkit-text-stroke:0 !important; text-shadow:none !important; letter-spacing:0; }
   #lk .two { display:flex; gap:8px; margin-top:10px; position:sticky; bottom:-14px; padding:8px 0 10px; background:linear-gradient(#f3e3bf00, #f3e3bf 30%); } #lk .two button { flex:1; min-height:44px; }
+  /* 12-05 꾸미기 물건 등급·잠금 */
+  #lk .lkch { display:inline-flex; align-items:center; gap:4px; } #lk .lkch.lock { opacity:.72; border-style:dashed !important; }
+  #lk .lkg { font-style:normal; font-size:9.5px; font-weight:900; padding:1px 5px; border-radius:6px; color:#fff; background:#8a8a80; -webkit-text-stroke:0; }
+  #lk .lkg.r1 { background:#3f9a4a; } #lk .lkg.r2 { background:#2f7fd0; } #lk .lkg.r3 { background:#d89a12; }
+  #lknote { margin:0 0 4px; text-align:center; color:#a0441a; font-weight:800; min-height:0; } #lknote:empty { display:none; }
+  #lk .lkgacha { display:block; margin:0 auto 6px; min-height:36px; padding:0 14px; font-size:13px; font-weight:900; border-radius:999px !important; background:linear-gradient(#ffd86a,#e0841a) !important; color:#3a2317 !important; border:2px solid #3a2317 !important; -webkit-text-stroke:0 !important; text-shadow:none !important; }
 </style>
 
 </head>
@@ -1866,7 +1872,7 @@
 </dialog>
 
 <dialog id="lk" class="box"><button class="x" id="lkx">닫기</button><h2>내 족장 꾸미기</h2><p id="lkfirst" class="note" hidden>우가! 마을에 온 걸 환영한다. 먼저 내 족장 모습을 골라라. 나중에 설정에서 언제든 바꿀 수 있다.</p>
-  <canvas id="lkcv" width="180" height="180"></canvas><div id="lkrows"></div><div class="two"><button id="lkrand">무작위</button><button id="lksave" class="wide">이 모습으로</button></div></dialog>
+  <canvas id="lkcv" width="180" height="180"></canvas><p id="lknote" class="note"></p><button id="lkgacha" class="lkgacha">꾸미기 뽑기 · 120코인 (보통~전설)</button><div id="lkrows"></div><div class="two"><button id="lkrand">무작위</button><button id="lksave" class="wide">이 모습으로</button></div></dialog>
 <dialog id="set" class="box">
   <button class="x" id="setx">닫기</button>
   <h2>설정</h2>
@@ -1935,6 +1941,6 @@
   </div>
 </dialog>
 
-<script type="module" src="./app.js?v=79232de5"></script>
+<script type="module" src="./app.js?v=aedc17ef"></script>
 </body>
 </html>
