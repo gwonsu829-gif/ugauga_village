@@ -1480,6 +1480,45 @@
     #ctiles#ctiles#ctiles ::before { width:24px !important; height:24px !important; }
   }
   @media (max-width:600px) and (prefers-reduced-motion:reduce) { #next > i { animation:none; } }
+  /* ── 12-05 5차 2단계: 할 일 한 목록 · 업데이트 소식 카드 (양피지 시트) ── */
+  #today#today#today, #nws#nws#nws { width:min(94vw,400px); max-height:84vh; padding:38px 14px 14px; border:0 !important; border-radius:0 !important; box-shadow:0 12px 25px #160c0866 !important; background:none !important; color:#4a2a10;
+    border-image:url('./ui/kit/sheet.webp') 70 40 40 40 fill / 30px 18px 18px 18px !important; animation:nup .22s ease-out; }
+  #today::backdrop, #nws::backdrop { background:rgba(20,12,4,.5); }
+  @keyframes nup { from { opacity:0; translate:0 8px; } }
+  #today#today#today h2 { margin:0; font:400 19px var(--head); color:#4a2a10; } #today#today#today #todaynote { margin:2px 0 8px; font-size:12px; color:#7a5530; }
+  #today#today#today #todayx { top:8px; right:10px; }
+  #todaylist#todaylist { display:flex; flex-direction:column; gap:6px; overflow:auto; max-height:calc(84vh - 120px); padding-right:2px; } #todaylist > * { flex:none; }
+  #todaylist .trow { display:grid; grid-template-columns:28px 1fr auto; align-items:center; gap:9px; width:100%; min-height:46px; margin:0; padding:6px 10px; border:0; border-radius:12px; background:rgba(120,80,30,.1) !important; box-shadow:inset 0 -2px 0 rgba(90,55,20,.12); text-align:left; color:#4a2a10; font:inherit; }
+  #todaylist .trow img { width:28px; height:28px; object-fit:contain; }
+  #todaylist .trow b { display:block; font:700 13px/1.3 Pretendard,"Apple SD Gothic Neo","Malgun Gothic",sans-serif; word-break:keep-all; }
+  #todaylist .trow span > i { display:block; height:5px; margin-top:5px; border-radius:3px; background:linear-gradient(90deg,#67b843 var(--p),rgba(80,50,20,.18) 0); }
+  #todaylist .trow em { font:400 13px var(--head); font-style:normal; color:#c0581a; white-space:nowrap; }
+  #todaylist .trow.get { background:rgba(255,196,70,.4) !important; } #todaylist .trow.get em { padding:5px 12px; border-radius:10px; background:#e8742a; color:#fff; }
+  #todaylist .trow b::before { content:none !important; } #todaylist .trow.ok { opacity:.62; } #todaylist .trow.ok em { color:#4f8a2a; }
+  #todaylist#todaylist details { display:flex; flex-direction:column; gap:6px; flex:none; min-height:0; margin:0; padding:0 !important; border:0 !important; border-image:none !important; background:none !important; box-shadow:none !important; } #todaylist details > .trow { margin-top:6px; }
+  #todaylist summary { cursor:pointer; padding:8px 2px 2px; font-size:12px; color:#7a5530; }
+  #nws#nws#nws { padding:50px 14px 12px; }
+  #nwsx { position:absolute; top:14px; right:16px; z-index:2; min-height:32px; padding:0 12px; border:0; border-radius:10px; background:#fff3dc !important; box-shadow:0 0 0 1.5px #b08850; color:#4a2a10; font-size:12px; }
+  #nwsr { display:flex; overflow-x:auto; scroll-snap-type:x mandatory; scrollbar-width:none; } #nwsr::-webkit-scrollbar { display:none; }
+  .nc { flex:0 0 100%; margin:0; scroll-snap-align:center; }
+  .nc .pic { position:relative; height:min(44vh,400px); aspect-ratio:3/4; max-width:100%; margin:0 auto; border-radius:14px; overflow:hidden; box-shadow:0 0 0 3px #8a5a2c, 0 4px 10px rgba(0,0,0,.3); }
+  .nc .pic img { display:block; width:100%; height:100%; object-fit:cover; }
+  @property --a { syntax:'<angle>'; inherits:false; initial-value:0deg; }
+  .nc .ring { position:absolute; aspect-ratio:1; translate:-50% -50%; background:url('./ui/kit/fx_ring.webp') center/100% 100% no-repeat; --a:0deg;
+    -webkit-mask:conic-gradient(from -40deg,#000 var(--a),transparent 0); mask:conic-gradient(from -40deg,#000 var(--a),transparent 0); }
+  .nc.on .ring { animation:ndraw .7s .3s ease-out forwards; } @keyframes ndraw { to { --a:360deg; } }
+  .nc figcaption { padding:10px 4px 0; text-align:center; }
+  .nc figcaption b { display:block; font:400 20px var(--head); color:#4a2a10; }
+  .nc figcaption b > * { opacity:.2; } .nc.on figcaption b > * { animation:nword .25s calc(var(--k) * 60ms + .15s) forwards; } @keyframes nword { to { opacity:1; } }
+  .nc mark { padding:0 3px; color:inherit; background:url('./ui/kit/fx_mark.webp') no-repeat 0 75% / 0% 55%; }
+  .nc.on figcaption b > mark { animation:nword .25s calc(var(--k) * 60ms + .15s) forwards, nmark .4s .7s ease-out forwards; } @keyframes nmark { to { background-size:100% 55%; } }
+  .nc p { margin:4px 0 0; font-size:13px; line-height:1.45; color:#6a4520; word-break:keep-all; }
+  .nfoot { display:flex; align-items:center; justify-content:space-between; gap:10px; margin-top:12px; }
+  #nwsd { display:flex; gap:5px; } #nwsd i { width:7px; height:7px; border-radius:4px; background:rgba(74,42,16,.25); transition:width .2s; } #nwsd i.on { width:18px; background:#e8742a; }
+  #nwsn { min-height:44px; padding:0 22px; border:0; box-shadow:none; background:none !important; color:#fff; font:400 16px var(--head); -webkit-text-stroke:4px #3b220f; paint-order:stroke fill;
+    border-image:url('./ui/kit/btn_orange.webp') 0 150 fill / 0 26px / 0 stretch; }
+  #nws.calm .nc .ring, #nws.calm .nc b > *, #nws.calm .nc mark { animation:none !important; opacity:1; --a:360deg; background-size:100% 55%; }
+  @media (prefers-reduced-motion:reduce) { .nc .ring, .nc figcaption b > *, .nc mark { animation:none !important; opacity:1 !important; --a:360deg; background-size:100% 55% !important; } #today, #nws { animation:none !important; } }
 </style>
 
 </head>
@@ -1668,7 +1707,7 @@
   </div>
 </section>
 
-<button id="todayb" hidden>오늘 <b>0/0</b></button><dialog id="today" class="box"><button class="x" id="todayx">닫기</button><h2>오늘 할 일</h2><p class="note" id="todaynote"></p><div id="todaylist" class="list"></div></dialog>
+<button id="todayb" hidden>오늘 <b>0/0</b></button><dialog id="today" class="box"><button class="x" id="todayx">닫기</button><h2>할 일</h2><p class="note" id="todaynote"></p><div id="todaylist" class="list"></div></dialog><dialog id="nws"><button id="nwsx">건너뛰기</button><div id="nwsr"></div><div class="nfoot"><div id="nwsd"></div><button id="nwsn">다음</button></div></dialog>
 <button id="next" class="ic" hidden><span><small>지금 할 일</small><b></b></span><i>가기</i></button>
 <nav id="menu" class="box">
   <button data-tab="dex">도감</button>
@@ -1785,6 +1824,8 @@
   <div class="seg"><button id="ron">타기</button><button id="roff">내리기</button></div>
   <p class="note">가볍게 보기 (오래된 휴대폰이 느릴 때: 그림자·화질을 낮춰요, 바꾸면 다시 불러와요)</p>
   <div class="seg"><button id="lon">켜기</button><button id="loff">끄기</button></div>
+  <p class="note">업데이트 소식 카드</p>
+  <div class="seg"><button id="nwsre">새 소식 다시 보기</button></div>
   <p class="note setlinks"><a href="./privacy.html" target="_blank" rel="noopener">개인정보처리방침</a> · <button id="delacc" class="linkb" hidden>계정 삭제</button></p>
 </dialog>
 
@@ -1838,6 +1879,6 @@
   </div>
 </dialog>
 
-<script type="module" src="./app.js?v=f7df8f62"></script>
+<script type="module" src="./app.js?v=6479ebb2"></script>
 </body>
 </html>
