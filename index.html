@@ -1431,6 +1431,8 @@
   #rmtray { flex-direction:column; align-items:stretch; } .rmrow { display:flex; gap:6px; overflow-x:auto; padding-bottom:2px; } .rmcat { flex:none; padding:4px 11px; border-radius:999px; background:#3a2a1c; color:#e8cfa8; border:1px solid #6a4a2a; font-size:12px; } .rmcat.on { background:#ffd36a; color:#3a2a1a; }
   .rmit.sw i { display:block; width:36px; height:22px; border-radius:6px; background:var(--sw, linear-gradient(135deg,#8a6a48,#3a2e24)); border:1px solid #0006; } .rmlab { color:#e8cfa8; font-size:12px; }
   .rmcont { color:#ffe9c8; max-height:40vh; overflow:auto; } .rmcont h4 { margin:2px 0 4px; font-size:15px; color:#ffd36a; } .rmcont .note { font-size:12px; } .crow { display:flex; align-items:center; gap:8px; padding:6px 2px; border-bottom:1px solid #ffffff18; } .crow span { flex:1; } .crow.me { color:#ffd36a; } .crow > b { width:22px; text-align:center; }
+  #rmdraw { position:absolute; inset:0; z-index:25; background:#2a1c12f4; display:flex; flex-direction:column; align-items:center; gap:10px; padding:calc(14px + env(safe-area-inset-top)) 12px 16px; overflow:auto; color:#ffe9c8; } #rmdraw .rmrow { max-width:100%; } /* 12-06 DIY 그림판 */
+  .dwcv { width:min(86vw, 360px); height:auto; aspect-ratio:1; touch-action:none; border-radius:8px; border:3px solid #8a5a32; image-rendering:pixelated; } .dwpal { display:grid; grid-template-columns:repeat(8, 36px); gap:6px; } .dwc { width:36px; height:36px; padding:0; border-radius:8px; border:2px solid #0006; background:#f6f0e6; color:#a33; font-weight:800; } .dwc.on { outline:3px solid #ffd36a; outline-offset:1px; }
   #rmcv { flex:1; min-height:0; width:100%; display:block; touch-action:none; }
   #rmbar { display:flex; gap:6px; padding:8px 10px 4px; overflow-x:auto; } #rmbar:empty { display:none; } #rmbar .mini { flex:none; }
   #rmtray { display:flex; gap:6px; padding:4px 10px calc(10px + env(safe-area-inset-bottom)); overflow-x:auto; } #rmtray:empty { display:none; } #rmtray .note { color:#e8cfa8; margin:4px 0; }
@@ -1596,7 +1598,6 @@
   body.walking #walkgo, body.intro #walkgo, body.shoot #walkgo, body:has(#sheet:not([hidden])) #walkgo, body:has(#card:not([hidden])) #walkgo, body:has(dialog[open]) #walkgo, body:has(#news.open) #walkgo { display:none !important; }
   @media (max-width:600px) { body:not(.walking) #next#next#next { right:86px !important; } } /* 지금 할 일 카드는 산책 버튼 자리만큼 비켜 준다 */
 </style>
-
 </head>
 <body>
 <canvas id="c"></canvas>
@@ -1962,6 +1963,6 @@
   </div>
 </dialog>
 
-<script type="module" src="./app.js?v=0802418a"></script>
+<script type="module" src="./app.js?v=5ca86f41"></script>
 </body>
 </html>
