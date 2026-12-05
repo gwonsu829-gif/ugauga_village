@@ -528,7 +528,7 @@
   /* 11-26 대결 무대·보스전 */
   #seaw, #snoww { position:fixed; inset:0; width:100vw; height:100vh; display:block; touch-action:none; } /* 11-29 바닷속 마을 */
   #seahud { position:fixed; z-index:7; top:calc(62px + env(safe-area-inset-top,0px)); left:50%; transform:translateX(-50%); display:grid; gap:4px; justify-items:center; text-align:center; padding:8px 14px; width:max-content; max-width:min(520px,calc(100vw - 24px)); }
-  #seahud b { font-size:16px; } #seahud small { font-size:12px; opacity:.85; } #seahud[hidden], #seago[hidden], #snowgo[hidden], #seaev[hidden], #seamap[hidden], #seactl[hidden] { display:none; }
+  #seahud b { font-size:16px; } #seahud small { font-size:12px; opacity:.85; } #seahud[hidden], #seago[hidden], #snowgo[hidden], #homego[hidden], #seaev[hidden], #seamap[hidden], #seactl[hidden] { display:none; }
   #sdeco { position:fixed; z-index:20; left:50%; bottom:calc(16px + env(safe-area-inset-bottom,0px)); transform:translateX(-50%); width:min(360px,calc(100vw - 20px)); display:grid; gap:8px; padding:12px 14px; }
   #sdeco small { font-size:12px; opacity:.85; } #sdeco .sw { display:grid; grid-template-columns:repeat(8,1fr); gap:6px; } #sdeco .sw button { aspect-ratio:1; min-height:0; padding:0; border-radius:50% !important; border:3px solid transparent !important; border-image:none !important; } #sdeco .sw button.on { border-color:#ffe08a !important; box-shadow:0 0 0 2px #7a4a12; }
   #sdeco .on4 { display:grid; grid-template-columns:1fr 1fr; gap:6px; } #sdeco .on4 .on { outline:3px solid #ffe08a; } #sdeco .row2 { display:grid; grid-template-columns:1fr 1.4fr; gap:8px; }
@@ -547,6 +547,7 @@
   #seactl > button:active { transform:translateY(3px); box-shadow:0 1px 0 #07384a; } #seactl #sdash { width:82px; height:82px; background:radial-gradient(circle at 35% 30%, #ffd86a, #e0841a 70%) !important; box-shadow:0 4px 0 #8a4a0a, 0 6px 14px rgba(0,0,0,.35); } #seactl #sdash.cd { filter:grayscale(.7) brightness(.8); }
   #seactl .sz { display:flex; gap:8px; } #seactl .sz button { width:44px; height:44px; min-height:44px; border-radius:50% !important; padding:0; font-size:22px; font-weight:900; }
   body.stickr #seactl { right:auto; left:max(14px, env(safe-area-inset-left,0px)); } body.sea #jumpb { display:none !important; }
+  #homego { position:fixed; z-index:9; left:50%; bottom:calc(214px + env(safe-area-inset-bottom,0px)); transform:translateX(-50%); padding:12px 22px; font-size:16px; }
   #seago, #snowgo { position:fixed; z-index:9; left:50%; bottom:calc(160px + env(safe-area-inset-bottom,0px)); transform:translateX(-50%); padding:12px 22px; font-size:16px; }
   body.sea :is(#walkhint,#afood,#ajob,#aev,#wline,#chatb,#errand,#chat,#saybox,#hud,#news,#tr,#side,#menu,#next,#bossbar,#evbar) { display:none !important; } body.sea:not(.seaboss) :is(#boss,#bwarn) { display:none !important; }
   #arena { position:fixed; inset:0; width:100vw; height:100vh; z-index:14; display:block; } #arena[hidden] { display:none; }
@@ -1424,6 +1425,7 @@
   #room { width:100vw; max-width:100vw; height:100dvh; max-height:100dvh; margin:0; padding:0 !important; border:0 !important; border-image:none !important; border-radius:0; background:#1a110a; display:none; flex-direction:column; overflow:hidden; }
   #room[open] { display:flex; animation:none; }
   #rmtop { display:flex; flex-wrap:wrap; align-items:center; gap:4px 10px; padding:10px 12px 6px; color:#ffe9c8; } #rmt { flex:1; font-size:15px; } #rminfo { flex-basis:100%; font-size:12px; color:#e8cfa8; word-break:keep-all; }
+  #room { position:fixed; } #rmact { position:absolute; left:50%; bottom:calc(92px + env(safe-area-inset-bottom)); transform:translateX(-50%); padding:12px 22px; font-size:16px; border-radius:999px; box-shadow:0 4px 14px #0008; white-space:nowrap; } #rmact[hidden] { display:none; }
   #rmcv { flex:1; min-height:0; width:100%; display:block; touch-action:none; }
   #rmbar { display:flex; gap:6px; padding:8px 10px 4px; overflow-x:auto; } #rmbar:empty { display:none; } #rmbar .mini { flex:none; }
   #rmtray { display:flex; gap:6px; padding:4px 10px calc(10px + env(safe-area-inset-bottom)); overflow-x:auto; } #rmtray:empty { display:none; } #rmtray .note { color:#e8cfa8; margin:4px 0; }
@@ -1589,6 +1591,7 @@
   body.walking #walkgo, body.intro #walkgo, body.shoot #walkgo, body:has(#sheet:not([hidden])) #walkgo, body:has(#card:not([hidden])) #walkgo, body:has(dialog[open]) #walkgo, body:has(#news.open) #walkgo { display:none !important; }
   @media (max-width:600px) { body:not(.walking) #next#next#next { right:86px !important; } } /* 지금 할 일 카드는 산책 버튼 자리만큼 비켜 준다 */
 </style>
+
 </head>
 <body>
 <canvas id="c"></canvas>
@@ -1773,7 +1776,7 @@
       <div><b>둥지 먹이</b>족장이 내 집 둥지에 30분마다 하나씩 놓고 가요. 24개까지만 쌓이니 가끔 들러서 주워요.</div>
       <div><b>매일 출석과 미션</b>날마다 들어오면 연속 출석 먹이를 받아요(7일째 200개). 오른쪽 위 "오늘 미션"의 족장 미션 셋을 다 하면 보물 상자에서 먹이 150개.</div>
       <div><b>명소 놀이</b>첨벙 웅덩이에서 낚시(하루 5번), 큰 공룡 뼈에서 화석 파기(하루 3번), 우르릉 화산에서 알 데우기(30분 동안 먹인 먹이 1.5배), 모닥불 광장에 가만히 서 있으면 1분마다 먹이 15개.</div>
-      <div><b>이웃 알 쓰다듬기</b>남의 집을 눌러 알을 쓰다듬으면 나도 그 사람도 먹이 5개씩. 하루 5번.</div>
+      <div><b>이웃 알 쓰다듬기</b>남의 집을 눌러 알을 쓰다듬으면 나도 그 사람도 먹이 5개씩. 하루 10번.</div>
     </div>
   </div>
 </section>
@@ -1834,7 +1837,7 @@
   </div>
 </div>
 
-<dialog id="room"><div id="rmtop"><b id="rmt"></b><button id="rmx" class="mini ghost">닫기</button><small id="rminfo"></small></div><canvas id="rmcv"></canvas><div id="rmbar"></div><div id="rmtray"></div></dialog>
+<dialog id="room"><div id="rmtop"><b id="rmt"></b><button id="rmx" class="mini ghost">닫기</button><small id="rminfo"></small></div><canvas id="rmcv"></canvas><button id="rmact" hidden></button><div id="rmbar"></div><div id="rmtray"></div></dialog>
 <dialog id="annc" class="box"><img id="animg" src="./ui/boss.webp" alt="" width="720" height="450">
   <span class="tag">새 소식 · 보스전</span><h2 id="anh">멸망의 용암 군주가 깨어났다!</h2>
   <p id="anwhen"></p><p id="anday" class="anday"></p>
@@ -1904,7 +1907,7 @@
   <p class="note setlinks"><a href="./privacy.html" target="_blank" rel="noopener">개인정보처리방침</a> · <button id="delacc" class="linkb" hidden>계정 삭제</button></p>
 </dialog>
 
-<div id="seahud" class="box" hidden></div><p id="seaev" class="box" hidden></p><canvas id="seamap" width="240" height="240" hidden></canvas><p id="sealeg" hidden><i style="background:#7dff9a"></i>먹이 <i style="background:#ffb627"></i>보물 <i style="background:#7af3ff"></i>이벤트 <i style="background:#ffd34a"></i>내 집</p><div id="seaarr" hidden>▲</div><div id="seactl" hidden><div class="sz"><button id="szin" aria-label="확대">+</button><button id="szout" aria-label="축소">−</button></div><button id="sup">위로</button><button id="sdash">돌진</button><button id="sdn">아래로</button><button id="sman" hidden>눈사람</button></div><button id="seago" hidden>바닷속 마을로 들어가기</button><button id="snowgo" hidden>눈꽃 고원으로 들어가기</button>
+<div id="seahud" class="box" hidden></div><p id="seaev" class="box" hidden></p><canvas id="seamap" width="240" height="240" hidden></canvas><p id="sealeg" hidden><i style="background:#7dff9a"></i>먹이 <i style="background:#ffb627"></i>보물 <i style="background:#7af3ff"></i>이벤트 <i style="background:#ffd34a"></i>내 집</p><div id="seaarr" hidden>▲</div><div id="seactl" hidden><div class="sz"><button id="szin" aria-label="확대">+</button><button id="szout" aria-label="축소">−</button></div><button id="sup">위로</button><button id="sdash">돌진</button><button id="sdn">아래로</button><button id="sman" hidden>눈사람</button></div><button id="seago" hidden>바닷속 마을로 들어가기</button><button id="snowgo" hidden>눈꽃 고원으로 들어가기</button><button id="homego" hidden></button>
 <canvas id="arena" hidden></canvas><div id="arhud" hidden></div><div id="pops"></div>
 <div id="bossbar" hidden><b>보스 출현!</b> <span class="bossname">멸망의 용암 군주</span> <em id="bossleft"></em> <button id="bossgo">보스전 가기</button></div>
 <div id="boss" hidden><div class="bh"><b class="bossname">멸망의 용암 군주</b><span id="bhpt"></span><i><u id="bhp"></u></i></div><div id="btop"></div>
@@ -1954,6 +1957,6 @@
   </div>
 </dialog>
 
-<script type="module" src="./app.js?v=57138ec5"></script>
+<script type="module" src="./app.js?v=1df7bae3"></script>
 </body>
 </html>
