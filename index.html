@@ -1432,7 +1432,7 @@
   .rmit.sw i { display:block; width:36px; height:22px; border-radius:6px; background:var(--sw, linear-gradient(135deg,#8a6a48,#3a2e24)); border:1px solid #0006; } .rmlab { color:#e8cfa8; font-size:12px; }
   .rmcont { color:#ffe9c8; max-height:40vh; overflow:auto; } .rmcont h4 { margin:2px 0 4px; font-size:15px; color:#ffd36a; } .rmcont .note { font-size:12px; } .crow { display:flex; align-items:center; gap:8px; padding:6px 2px; border-bottom:1px solid #ffffff18; } .crow span { flex:1; } .crow.me { color:#ffd36a; } .crow > b { width:22px; text-align:center; }
   #rmdraw { position:absolute; inset:0; z-index:25; background:#2a1c12f4; display:flex; flex-direction:column; align-items:center; gap:10px; padding:calc(14px + env(safe-area-inset-top)) 12px 16px; overflow:auto; color:#ffe9c8; } #rmdraw .rmrow { max-width:100%; } /* 12-06 DIY 그림판 */
-  .dwcv { width:min(86vw, 360px); height:auto; aspect-ratio:1; touch-action:none; border-radius:8px; border:3px solid #8a5a32; image-rendering:pixelated; } .dwpal { display:grid; grid-template-columns:repeat(8, 36px); gap:6px; } .dwc { width:36px; height:36px; padding:0; border-radius:8px; border:2px solid #0006; background:#f6f0e6; color:#a33; font-weight:800; } .dwc.on { outline:3px solid #ffd36a; outline-offset:1px; }
+  .dwwrap { flex:none; width:min(86vw, 360px); aspect-ratio:1; overflow:hidden; border-radius:8px; border:3px solid #8a5a32; background:#f6f0e6; } .dwcv { display:block; width:100%; height:auto; aspect-ratio:1; touch-action:none; image-rendering:pixelated; } .dwz { min-width:44px; text-align:center; font-weight:800; color:#ffe9c8; } /* 12-06 그림판 확대: 틀 안에서 캔버스를 키우고 옮긴다 */ .dwpal { display:grid; grid-template-columns:repeat(8, 36px); gap:6px; } .dwc { width:36px; height:36px; padding:0; border-radius:8px; border:2px solid #0006; background:#f6f0e6; color:#a33; font-weight:800; } .dwc.on { outline:3px solid #ffd36a; outline-offset:1px; }
   #room .rmcat { min-height:36px; padding:0 14px; border-radius:999px !important; background:#fff3dc !important; color:#4a2b14 !important; border:2px solid #e0c08a !important; border-image:none !important; box-shadow:0 2px 0 #b8925a !important; font-size:13.5px; font-weight:700; -webkit-text-stroke:0 !important; text-shadow:none !important; filter:none; } /* 12-06 사용자: 노란 바탕 갈색 글씨·갈색 바탕 버튼이 안 보임 → 안 고름 = 밝은 크림+진한 갈색 글씨, 고름 = 초록+흰 글씨 */
   #room .rmcat.on { background:#2e9b62 !important; color:#fff !important; border-color:#c4f5da !important; box-shadow:0 2px 0 #1a6b40, 0 0 0 3px rgba(46,155,98,.35) !important; }
   #room .rmit { background:rgba(255,243,220,.14) !important; border:2px solid rgba(255,220,150,.55) !important; border-image:none !important; box-shadow:none !important; color:#fff8ec !important; -webkit-text-stroke:0 !important; text-shadow:none !important; font-weight:700; } #room .rmit small { color:#ffe2b0; } #room .rmit.on { background:#2e9b62 !important; border-color:#c4f5da !important; } #room .rmit.on small { color:#e8fff2; } #room .rmit.none { opacity:.5; }
@@ -1967,6 +1967,6 @@
   </div>
 </dialog>
 
-<script type="module" src="./app.js?v=9d819f77"></script>
+<script type="module" src="./app.js?v=38219ccc"></script>
 </body>
 </html>
