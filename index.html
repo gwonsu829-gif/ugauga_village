@@ -1426,6 +1426,11 @@
   #room[open] { display:flex; animation:none; }
   #rmtop { display:flex; flex-wrap:wrap; align-items:center; gap:4px 10px; padding:10px 12px 6px; color:#ffe9c8; } #rmt { flex:1; font-size:15px; } #rminfo { flex-basis:100%; font-size:12px; color:#e8cfa8; word-break:keep-all; }
   #room { position:fixed; } #rmact { position:absolute; left:50%; bottom:calc(92px + env(safe-area-inset-bottom)); transform:translateX(-50%); padding:12px 22px; font-size:16px; border-radius:999px; box-shadow:0 4px 14px #0008; white-space:nowrap; } #rmact[hidden] { display:none; }
+  #fade, #rmfade { position:fixed; inset:0; z-index:10000; background:radial-gradient(circle at 50% 55%, #3a2614, #0c0704 70%); opacity:0; pointer-events:none; } #rmfade { position:absolute; z-index:20; } /* 12-06 화면 넘어갈 때 부드럽게 어두워졌다 밝아진다 */
+  #rmbub { position:absolute; z-index:6; transform:translate(-50%, -100%); padding:7px 14px; border-radius:16px; background:#fff8e8; color:#5a3a20; font-size:14px; font-weight:800; border:2px solid #f2b134; box-shadow:0 4px 12px #0007; white-space:nowrap; } #rmbub::after { content:""; position:absolute; left:50%; bottom:-8px; margin-left:-7px; border:7px solid transparent; border-top-color:#f2b134; border-bottom:0; } #rmbub[hidden] { display:none; }
+  #rmtray { flex-direction:column; align-items:stretch; } .rmrow { display:flex; gap:6px; overflow-x:auto; padding-bottom:2px; } .rmcat { flex:none; padding:4px 11px; border-radius:999px; background:#3a2a1c; color:#e8cfa8; border:1px solid #6a4a2a; font-size:12px; } .rmcat.on { background:#ffd36a; color:#3a2a1a; }
+  .rmit.sw i { display:block; width:36px; height:22px; border-radius:6px; background:var(--sw, linear-gradient(135deg,#8a6a48,#3a2e24)); border:1px solid #0006; } .rmlab { color:#e8cfa8; font-size:12px; }
+  .rmcont { color:#ffe9c8; max-height:40vh; overflow:auto; } .rmcont h4 { margin:2px 0 4px; font-size:15px; color:#ffd36a; } .rmcont .note { font-size:12px; } .crow { display:flex; align-items:center; gap:8px; padding:6px 2px; border-bottom:1px solid #ffffff18; } .crow span { flex:1; } .crow.me { color:#ffd36a; } .crow > b { width:22px; text-align:center; }
   #rmcv { flex:1; min-height:0; width:100%; display:block; touch-action:none; }
   #rmbar { display:flex; gap:6px; padding:8px 10px 4px; overflow-x:auto; } #rmbar:empty { display:none; } #rmbar .mini { flex:none; }
   #rmtray { display:flex; gap:6px; padding:4px 10px calc(10px + env(safe-area-inset-bottom)); overflow-x:auto; } #rmtray:empty { display:none; } #rmtray .note { color:#e8cfa8; margin:4px 0; }
@@ -1837,7 +1842,7 @@
   </div>
 </div>
 
-<dialog id="room"><div id="rmtop"><b id="rmt"></b><button id="rmx" class="mini ghost">닫기</button><small id="rminfo"></small></div><canvas id="rmcv"></canvas><button id="rmact" hidden></button><div id="rmbar"></div><div id="rmtray"></div></dialog>
+<dialog id="room"><div id="rmtop"><b id="rmt"></b><button id="rmx" class="mini ghost">닫기</button><small id="rminfo"></small></div><canvas id="rmcv"></canvas><button id="rmact" hidden></button><button id="rmbub" hidden></button><div id="rmfade"></div><div id="rmbar"></div><div id="rmtray"></div></dialog>
 <dialog id="annc" class="box"><img id="animg" src="./ui/boss.webp" alt="" width="720" height="450">
   <span class="tag">새 소식 · 보스전</span><h2 id="anh">멸망의 용암 군주가 깨어났다!</h2>
   <p id="anwhen"></p><p id="anday" class="anday"></p>
@@ -1907,7 +1912,7 @@
   <p class="note setlinks"><a href="./privacy.html" target="_blank" rel="noopener">개인정보처리방침</a> · <button id="delacc" class="linkb" hidden>계정 삭제</button></p>
 </dialog>
 
-<div id="seahud" class="box" hidden></div><p id="seaev" class="box" hidden></p><canvas id="seamap" width="240" height="240" hidden></canvas><p id="sealeg" hidden><i style="background:#7dff9a"></i>먹이 <i style="background:#ffb627"></i>보물 <i style="background:#7af3ff"></i>이벤트 <i style="background:#ffd34a"></i>내 집</p><div id="seaarr" hidden>▲</div><div id="seactl" hidden><div class="sz"><button id="szin" aria-label="확대">+</button><button id="szout" aria-label="축소">−</button></div><button id="sup">위로</button><button id="sdash">돌진</button><button id="sdn">아래로</button><button id="sman" hidden>눈사람</button></div><button id="seago" hidden>바닷속 마을로 들어가기</button><button id="snowgo" hidden>눈꽃 고원으로 들어가기</button><button id="homego" hidden></button>
+<div id="seahud" class="box" hidden></div><p id="seaev" class="box" hidden></p><canvas id="seamap" width="240" height="240" hidden></canvas><p id="sealeg" hidden><i style="background:#7dff9a"></i>먹이 <i style="background:#ffb627"></i>보물 <i style="background:#7af3ff"></i>이벤트 <i style="background:#ffd34a"></i>내 집</p><div id="seaarr" hidden>▲</div><div id="seactl" hidden><div class="sz"><button id="szin" aria-label="확대">+</button><button id="szout" aria-label="축소">−</button></div><button id="sup">위로</button><button id="sdash">돌진</button><button id="sdn">아래로</button><button id="sman" hidden>눈사람</button></div><button id="seago" hidden>바닷속 마을로 들어가기</button><button id="snowgo" hidden>눈꽃 고원으로 들어가기</button><button id="homego" hidden></button><div id="fade"></div>
 <canvas id="arena" hidden></canvas><div id="arhud" hidden></div><div id="pops"></div>
 <div id="bossbar" hidden><b>보스 출현!</b> <span class="bossname">멸망의 용암 군주</span> <em id="bossleft"></em> <button id="bossgo">보스전 가기</button></div>
 <div id="boss" hidden><div class="bh"><b class="bossname">멸망의 용암 군주</b><span id="bhpt"></span><i><u id="bhp"></u></i></div><div id="btop"></div>
@@ -1957,6 +1962,6 @@
   </div>
 </dialog>
 
-<script type="module" src="./app.js?v=1df7bae3"></script>
+<script type="module" src="./app.js?v=0802418a"></script>
 </body>
 </html>
