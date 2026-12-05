@@ -1442,6 +1442,44 @@
   .stsay { margin:4px 0 2px; padding:8px 10px; border-radius:10px; background:rgba(99,55,20,.08); border-left:3px solid #b07a3a; } .stsay em { font-style:normal; font-size:11px; font-weight:800; color:#a0521a; } .stsay p { margin:2px 0 0; font-size:13px; line-height:1.45; color:#3e2410; word-break:keep-all; }
   .stg { display:grid; grid-template-columns:1fr auto; gap:0 8px; align-items:baseline; margin-top:4px; padding:0; background:none !important; border:0 !important; box-shadow:none !important; text-align:left; color:#4a2c12; font-size:12.5px; font-weight:700; min-height:0; }
   .stg i { grid-column:1 / -1; margin-top:3px !important; } .stg.ok span { color:#2e7d32; } .stg.go span { color:#1f5f99; text-decoration:underline; text-underline-offset:3px; } .zpity .stok { color:#2e7d32 !important; font-weight:700; }
+  /* ── 12-05 5차 1단계 홈 UI: 휴대폰은 화면을 넓게, 할 일은 하나만 크게(기획/UI_고도화_기획.md). 아이콘 작게, 누르는 칸은 44px ── */
+  #croom::before { -webkit-mask:none !important; mask:none !important; background:url(./ui/home.webp) center/contain no-repeat !important; } /* '내 집 안' 칸이 흰 네모로 보이던 것 */
+  #todob::before { -webkit-mask:none !important; mask:none !important; background:url(./ui/mission.webp) center/contain no-repeat !important; }
+  #myegg::before { -webkit-mask:none !important; mask:none !important; background:url(./ui/myegg.webp) center/contain no-repeat !important; }
+  #todob { position:relative; } #todob:not([data-n=""])::after { content:attr(data-n); position:absolute; top:2px; right:calc(50% - 26px); min-width:18px; height:18px; padding:0 5px; box-sizing:border-box; border-radius:9px; background:#d8432f; border:2px solid #3b220f; color:#fff; font:11px/14px var(--head); }
+  #next > i { display:none; }
+  @media (max-width:600px) {
+    #hud#hud#hud { background:none !important; border:0 !important; box-shadow:none !important; padding:0 !important; gap:6px !important; cursor:pointer; }
+    #hud#hud#hud #medal { width:38px !important; height:38px !important; font-size:11px !important; }
+    #hud#hud#hud h1 { font-size:16px !important; color:#fff4dc !important; } #hud#hud#hud h1 small { display:none; }
+    #hud#hud#hud:not(.open) p { display:none !important; }
+    #hud#hud#hud.open { background:var(--plate) !important; padding:5px 12px 5px 5px !important; border-radius:16px !important; }
+    #clock#clock#clock { display:none !important; }
+    #tr#tr#tr .cur .mini { border-image:url(./ui/kit/chip.webp) 0 78 fill / 0 15px / 0 stretch !important; background:none !important; box-shadow:none !important; border-radius:0 !important; min-height:30px !important; }
+    #news#news#news:not(.open) { font-size:12px !important; padding:6px 30px 6px 10px !important; }
+    #bossbar#bossbar#bossbar { padding:3px 4px 3px 10px !important; gap:6px !important; font-size:12px !important; } #bossbar#bossbar#bossbar .bossname { display:none; } #bossbar#bossbar#bossbar button { min-height:32px !important; padding:0 10px !important; font-size:12px !important; }
+    #side#side#side { gap:4px !important; }
+    #evbar#evbar#evbar { padding:3px 4px 3px 10px !important; gap:6px !important; font-size:12px !important; min-height:0 !important; } #evbar#evbar#evbar button { min-height:32px !important; padding:0 10px !important; font-size:12px !important; }
+    #side#side#side > button, #side#side#side > #join, #side#side#side > #qbtn.hot { width:52px !important; min-height:0 !important; aspect-ratio:auto !important; padding:2px 0 0 !important; gap:0 !important; background:url(./ui/kit/ring.webp) center 1px/42px 42px no-repeat !important; border:0 !important; border-radius:0 !important; box-shadow:none !important; font-size:10.5px !important; animation:none !important; }
+    #side#side#side > button::before { width:28px !important; height:28px !important; margin:7px 0 6px !important; }
+    #todayb#todayb#todayb { display:none !important; }
+    #next#next#next { flex-direction:row !important; right:8px !important; width:auto !important; max-width:none !important; min-height:70px !important; padding:10px 10px 10px 8px !important; gap:10px !important; border-radius:0 !important; border:0 !important; box-shadow:none !important; filter:drop-shadow(0 4px 8px rgba(0,0,0,.35)); background:none !important; border-image:url(./ui/kit/card.webp) 70 fill / 16px / 0 stretch !important; color:#4a2a10 !important; justify-content:flex-start !important; text-align:left; }
+    #next#next#next::before { -webkit-mask:none !important; mask:none !important; background:var(--img, url(./ui/walk.webp)) center/contain no-repeat !important; width:46px !important; height:46px !important; filter:drop-shadow(0 2px 2px rgba(0,0,0,.3)); }
+    #next#next#next span { flex:1; min-width:0; } #next#next#next small { color:#8a5a2c !important; font-family:inherit !important; font-size:11px !important; font-weight:800; }
+    #next#next#next b { color:#4a2a10 !important; text-shadow:none !important; font-family:var(--head); font-weight:400; font-size:17px !important; white-space:normal; line-height:1.2; }
+    #next#next#next::after { display:none !important; }
+    #next#next#next > i { display:grid; place-items:center; flex:none; height:42px; min-width:72px; padding:0 4px; font:17px var(--head); font-style:normal; color:#fff; -webkit-text-stroke:4px #3b220f; paint-order:stroke fill; border-image:url(./ui/kit/btn_orange.webp) 0 150 fill / 0 28px / 0 stretch; animation:nbob .3s ease-out .6s 2 alternate; }
+    @keyframes nbob { to { transform:scale(1.06); } }
+    #menu#menu#menu { left:0 !important; right:0 !important; width:auto !important; transform:none !important; bottom:0 !important; border-radius:0 !important; border:0 !important; box-shadow:none !important; padding:4px 4px calc(2px + var(--sb, 0px)) !important; background:none !important; border-image:url(./ui/kit/tabbar.webp) 0 40 fill / 0 18px / 0 stretch !important; animation:none !important; }
+    #menu#menu#menu button, #menu#menu#menu #todob { min-height:54px !important; margin-top:0 !important; padding:2px 0 3px !important; font-size:11px !important; color:#fff4dc !important; background:none !important; box-shadow:none !important; transform:none !important; }
+    #menu#menu#menu button::before { width:28px !important; height:28px !important; margin:0 !important; }
+    #menu#menu#menu button.on { background:url(./ui/kit/tab_on.webp) center 0/46px 46px no-repeat !important; }
+    #card#card#card { padding:9px 10px 8px !important; gap:6px !important; bottom:calc(76px + var(--sb, 0px)) !important; }
+    #cgrow#cgrow#cgrow { margin:2px 0 !important; padding:6px 8px !important; } #cfeed#cfeed#cfeed { min-height:42px !important; font-size:14px !important; }
+    #ctiles#ctiles#ctiles > :is(button,a), #cshare#cshare#cshare > button { min-height:50px !important; font-size:10px !important; padding:4px 1px 3px !important; }
+    #ctiles#ctiles#ctiles ::before { width:24px !important; height:24px !important; }
+  }
+  @media (max-width:600px) and (prefers-reduced-motion:reduce) { #next > i { animation:none; } }
 </style>
 
 </head>
@@ -1489,6 +1527,7 @@
 <div id="mini" class="box" hidden><i id="mbob"></i><img id="mfish" alt="" hidden><b id="mt"></b><p id="mp"></p><button id="mb"></button><button id="mx" class="ghost">그만하기</button></div>
 <div id="side">
   <button id="join" class="ic">알 받기</button>
+  <button id="myegg" class="mini ic">내 알</button>
   <button id="shopb" class="mini ic" data-go="shop">상점</button>
   <button id="zoob" class="mini ic">공룡 우리</button>
   <button id="drawb" class="mini ic">뽑기</button>
@@ -1630,11 +1669,11 @@
 </section>
 
 <button id="todayb" hidden>오늘 <b>0/0</b></button><dialog id="today" class="box"><button class="x" id="todayx">닫기</button><h2>오늘 할 일</h2><p class="note" id="todaynote"></p><div id="todaylist" class="list"></div></dialog>
-<button id="next" class="ic" hidden><span><small>다음 할 일</small><b></b></span></button>
+<button id="next" class="ic" hidden><span><small>지금 할 일</small><b></b></span><i>가기</i></button>
 <nav id="menu" class="box">
   <button data-tab="dex">도감</button>
   <button data-tab="bag">가방</button>
-  <button id="myegg">내 알</button>
+  <button id="todob" data-n="">할 일</button>
   <button data-tab="spot">명소</button>
   <button data-tab="era">시대</button>
 </nav>
@@ -1799,6 +1838,6 @@
   </div>
 </dialog>
 
-<script type="module" src="./app.js?v=1e39acf7"></script>
+<script type="module" src="./app.js?v=f7df8f62"></script>
 </body>
 </html>
