@@ -647,11 +647,11 @@
   .zlv { display:flex; gap:5px; } .zlv.many { gap:2px; } .hroad { display:flex; gap:4px; overflow-x:auto; padding:2px 0 8px; margin:-4px 0 6px; scrollbar-width:none; } .hroad b { flex:none; align-self:center; font-size:11px; opacity:.65; padding-left:4px; } .hroad span { flex:none; font-size:12px; padding:3px 8px; border-radius:10px; background:rgba(255,255,255,.08); opacity:.55; white-space:nowrap; } .hroad span.done { opacity:.9; } .hroad span.now { background:#ffb43a; color:#2a1a08; opacity:1; font-weight:700; } .zlv i { flex:1; height:8px; border-radius:4px; background:rgba(255,255,255,.12); } .zlv i.on { background:linear-gradient(90deg,#ffd36a,#ff9a2e); box-shadow:0 0 6px #ffb43a; }
   .zdex { display:grid; grid-template-columns:repeat(4,1fr); gap:6px; } .zdex div { display:grid; gap:2px; justify-items:center; padding:6px 2px; border-radius:12px; background:rgba(255,255,255,.04); border:1px solid var(--line); font-size:10.5px; text-align:center; line-height:1.2; }
   .zdex canvas { width:100%; aspect-ratio:1; } .zdex div.no canvas { filter:brightness(0) opacity(.55); } .zdex div.no { color:var(--ink2); }
-  :is(#zoob,#shopb,#drawb,#qbtn,#side [data-tab=find],#snd,#ride,#join,#menu [data-tab=dex],#menu [data-tab=bag],#myegg,#menu [data-tab=spot],#menu [data-tab=era],#purse,#coinp,#chatb,#setb,#errand,#walkend,#cwalk,#cfeed)::before {
+  :is(#zoob,#shopb,#drawb,#qbtn,#side [data-tab=find],#snd,#ride,#join,#menu [data-tab=dex],#menu [data-tab=bag],#myegg,#menu [data-tab=spot],#menu [data-tab=era],#menu [data-tab=help],#purse,#coinp,#chatb,#setb,#errand,#walkend,#cwalk,#cfeed)::before {
     -webkit-mask:none !important; mask:none !important; background:var(--img) center/contain no-repeat !important; filter:drop-shadow(0 2px 2px rgba(0,0,0,.45)); }
   #shopb { --img:url(./ui/shop.webp); } #drawb { --img:url(./ui/draw.webp); } #qbtn { --img:url(./ui/mission.webp); } #side [data-tab=find] { --img:url(./ui/search.webp); }
   #snd, #setb { --img:url(./ui/settings.webp); } #ride { --img:url(./ui/ride.webp); } #join { --img:url(./ui/join.webp); }
-  #menu [data-tab=dex] { --img:url(./ui/dex.webp); } #menu [data-tab=bag] { --img:url(./ui/bag.webp); } #myegg { --img:url(./ui/myegg.webp); } #menu [data-tab=spot] { --img:url(./ui/spot.webp); } #menu [data-tab=era] { --img:url(./ui/era.webp); }
+  #menu [data-tab=dex] { --img:url(./ui/dex.webp); } #menu [data-tab=bag] { --img:url(./ui/bag.webp); } #myegg { --img:url(./ui/myegg.webp); } #menu [data-tab=spot] { --img:url(./ui/spot.webp); } #menu [data-tab=era] { --img:url(./ui/era.webp); } #menu [data-tab=help] { --img:url(./ui/search.webp); } #helplist .chip { display:block; margin-top:8px; }
   #purse, #cfeed { --img:url(./ui/food.webp); } #coinp { --img:url(./ui/coin.webp); } #chatb { --img:url(./ui/chat.webp); } #errand { --img:url(./ui/errand.webp); } #walkend { --img:url(./ui/home.webp); } #cwalk { --img:url(./ui/walk.webp); }
   #side > button::before { width:32px !important; height:32px !important; } #menu button::before { width:30px !important; height:30px !important; }
   #tr .cur .mini::before { width:22px !important; height:22px !important; } #wtop .sq::before, #chatb::before { width:28px !important; height:28px !important; }
@@ -1789,6 +1789,20 @@
       <div><b>이웃 알 쓰다듬기</b>남의 집을 눌러 알을 쓰다듬으면 나도 그 사람도 먹이 5개씩. 하루 10번.</div>
     </div>
   </div>
+  <div data-tab="help">
+    <h2>궁금해요</h2>
+    <p class="note">마을 사람들이 많이 물어본 것을 모았어요.</p>
+    <div class="list" id="helplist">
+      <div><b>이웃 알 쓰다듬기는 어떻게 해요?</b>산책 중이 아닐 때 마을 화면에서 남의 집을 눌러요. 아래에 나오는 "쓰다듬기 +5"를 누르면 나도 그 사람도 먹이 5개씩 받아요. 하루 10번까지.<button class="chip" data-go="pet">해 보기</button></div>
+      <div><b>내 알은 언제 깨져요?</b>먹이 2,000개를 먹이거나, 먹이 1,500개를 먹이고 품기 15를 채우면 깨요. 품기는 알을 데리고 산책하면 1분에 1씩 쌓여요. 얼마나 남았는지는 가방에 나와요.<button class="chip" data-go="bag">남은 양 보기</button></div>
+      <div><b>공룡은 어떻게 바꿔요?</b>공룡 우리에서 공룡을 골라 "같이 걷기"를 누르면 산책할 때 따라와요(2마리까지). 새 공룡은 우리의 알 부화장에서 알을 깨서 모아요.<button class="chip" data-go="zoo">공룡 우리 열기</button></div>
+      <div><b>공룡을 타고 다닐 수 있어요?</b>어린 공룡까지 자라면 설정에서 "타기"를 켜요. 산책할 때 족장이 공룡 등에 타요.<button class="chip" data-go="set">설정 열기</button></div>
+      <div><b>황금 뼈(금빛 뼈)는 뭐예요?</b>날마다 마을 길 어딘가에 금빛 뼈가 하나 숨어 있어요. 찾으면 먹이 30개! 산책을 시작하면 어느 동네에 있는지 알려 줘요. 공룡 우리 마지막 단계인 "황금 뼈 우리"와는 다른 거예요.</div>
+      <div><b>알 색깔은 무슨 뜻이에요?</b>알 무늬는 집마다 달라요. 무슨 공룡이 나올지는 깨 봐야 알아요. 황금빛·무지갯빛 알만 특별한 알이에요.</div>
+      <div><b>먹이는 어디서 모아요?</b>길에 떨어진 먹이, 금빛 뼈, 족장 심부름, 둥지, 출석·미션, 명소 놀이, 이웃 쓰다듬기로 모아요.<button class="chip" data-go="shell">모으는 법 보기</button></div>
+      <div><b>앱으로 들어갈 수 있어요?</b>지금은 인터넷 주소로 들어와요. 인스타 프로필 링크를 누르거나, 휴대폰 브라우저 메뉴에서 "홈 화면에 추가"를 누르면 앱처럼 바로 열려요. 스토어 앱은 준비 중이에요.</div>
+    </div>
+  </div>
 </section>
 
 <button id="todayb" hidden>오늘 <b>0/0</b></button><dialog id="today" class="box"><button class="x" id="todayx">닫기</button><h2>할 일</h2><p class="note" id="todaynote"></p><div id="todaylist" class="list"></div></dialog><dialog id="nws"><button id="nwsx">건너뛰기</button><div id="nwsr"></div><div class="nfoot"><div id="nwsd"></div><button id="nwsn">다음</button></div></dialog>
@@ -1799,6 +1813,7 @@
   <button id="todob" data-n="">할 일</button>
   <button data-tab="spot">명소</button>
   <button data-tab="era">시대</button>
+  <button data-tab="help">궁금해요</button>
 </nav>
 
 <div id="racebar" class="box" hidden><b id="rline"></b><ol id="rtop"></ol><button id="rx" class="x">닫기</button></div>
@@ -1967,6 +1982,6 @@
   </div>
 </dialog>
 
-<script type="module" src="./app.js?v=38219ccc"></script>
+<script type="module" src="./app.js?v=23c064e7"></script>
 </body>
 </html>
