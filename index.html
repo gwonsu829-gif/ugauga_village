@@ -796,7 +796,7 @@
   #walkhint:not(.mini) { top:calc(62px + env(safe-area-inset-top,0px)); left:10px; max-width:calc(100vw - 20px); } /* 펼친 안내는 아이콘 줄 아래로 */
   #walkhint.mini { max-width:calc(100vw - 72px - 200px); } /* 접힌 이름은 오른쪽 위 묶음(먹이·심부름·설정) 왼쪽까지만 */
   #walkhint.mini b { white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
-  .seg { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:14px; }
+  .seg { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:14px; } .seg:has(#pv0) button { white-space:nowrap; padding-left:4px; padding-right:4px; }
   .seg button { min-height:46px; color:var(--ink); background:linear-gradient(180deg,#34443a,#1d2721); border-color:rgba(242,177,52,.4); box-shadow:0 3px 0 #0b100d; }
   .seg button.on { color:#2a1606; background:linear-gradient(180deg,#ffe28a,var(--gold) 42%,var(--gold2)); border-color:#ffe7a8; font-weight:900; }
   #set h2 { margin-right:44px; }
@@ -1924,6 +1924,8 @@
   <div class="seg"><button id="son">켜기</button><button id="soff">끄기</button></div>
   <p class="note">산책할 때 족장이 내 공룡 타기 (어린 공룡부터)</p>
   <div class="seg"><button id="ron">타기</button><button id="roff">내리기</button></div>
+  <p class="note">공룡 대결 신청 받기 (바로 받기면 신청이 오자마자 시작)</p>
+  <div class="seg" style="grid-template-columns:repeat(3,1fr)"><button id="pv0">물어보기</button><button id="pv1">바로 받기</button><button id="pv2">안 받기</button></div>
   <p class="note">가볍게 보기 (오래된 휴대폰이 느릴 때: 그림자·화질을 낮춰요, 바꾸면 다시 불러와요)</p>
   <div class="seg"><button id="lon">켜기</button><button id="loff">끄기</button></div>
   <p class="note">업데이트 소식 카드</p>
@@ -1983,6 +1985,6 @@
   </div>
 </dialog>
 
-<script type="module" src="./app.js?v=fb70b669"></script>
+<script type="module" src="./app.js?v=99cd89ca"></script>
 </body>
 </html>
