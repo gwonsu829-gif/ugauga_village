@@ -1456,6 +1456,7 @@
   .stg { display:grid; grid-template-columns:1fr auto; gap:0 8px; align-items:baseline; margin-top:4px; padding:0; background:none !important; border:0 !important; box-shadow:none !important; text-align:left; color:#4a2c12; font-size:12.5px; font-weight:700; min-height:0; }
   .stg i { grid-column:1 / -1; margin-top:3px !important; } .stg.ok span { color:#2e7d32; } .stg.go span { color:#1f5f99; text-decoration:underline; text-underline-offset:3px; } .zpity .stok { color:#2e7d32 !important; font-weight:700; }
   /* ── 12-05 5차 1단계 홈 UI: 휴대폰은 화면을 넓게, 할 일은 하나만 크게(기획/UI_고도화_기획.md). 아이콘 작게, 누르는 칸은 44px ── */
+  #cpen::before { -webkit-mask:none !important; mask:none !important; background:url(./ui/pet.webp) center/contain no-repeat !important; }
   #croom::before { -webkit-mask:none !important; mask:none !important; background:url(./ui/home.webp) center/contain no-repeat !important; } /* '내 집 안' 칸이 흰 네모로 보이던 것 */
   #todob::before { -webkit-mask:none !important; mask:none !important; background:url(./ui/mission.webp) center/contain no-repeat !important; }
   #myegg::before { -webkit-mask:none !important; mask:none !important; background:url(./ui/myegg.webp) center/contain no-repeat !important; }
@@ -1670,6 +1671,7 @@
     <button id="ccare" class="ghost ic" hidden></button>
     <button id="clike" class="ghost ic" hidden>멋져요</button>
     <button id="croom" class="ghost ic" hidden>집 안</button>
+    <button id="cpen" class="ghost ic" hidden>공룡 우리</button>
     <div id="cshare" hidden><button id="cphoto" class="ghost ic">사진</button><button id="cinvite" class="ghost ic">친구 초대</button></div>
     <button id="cpair" class="ghost ic" hidden></button>
     <a id="clink" class="btn ic">인스타</a>
@@ -1984,6 +1986,6 @@
   </div>
 </dialog>
 
-<script type="module" src="./app.js?v=bc7b84ca"></script>
+<script type="module" src="./app.js?v=bcbcbd0f"></script>
 </body>
 </html>
