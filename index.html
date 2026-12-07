@@ -242,6 +242,9 @@
   #intro li b { flex:none; display:grid; place-items:center; min-width:38px; height:24px; padding:0 6px; border-radius:999px; background:linear-gradient(180deg,#ffe08a,var(--gold)); color:#4a2a08; font-size:12px; font-weight:800; }
   #istat { margin:0 0 10px; font-size:13px; font-weight:800; text-align:center; color:var(--ink2); }
   #ifind { margin-bottom:10px; }
+  #ilogin { display:grid; gap:8px; justify-items:center; margin:0 0 12px; } #ilogin > * { width:100%; max-width:300px; } #igoog { min-height:44px; display:flex; justify-content:center; } #igoog:empty { display:none; }
+  #ilogin button { height:44px; border-radius:999px; font-weight:800; font-size:15px; } #ikakao { background:#fee500 !important; color:#191600 !important; border:0 !important; } #igbtn { background:#fff !important; color:#1f1f1f !important; border:1px solid #dadce0 !important; } #iapple { background:#000 !important; color:#fff !important; }
+  #ilmsg { margin:0; min-height:0; font-size:12.5px; text-align:center; } #iigor { margin:0 0 6px; font-size:12px; font-weight:800; text-align:center; color:var(--ink2); }
   #ifind button { padding:0 16px 0 13px; }
   #intro .two { display:grid; grid-template-columns:1fr 1.25fr; gap:8px; }
   #intro .two button { padding:0 8px; white-space:nowrap; font-size:clamp(12px,3.7vw,15px); }
@@ -1603,6 +1606,7 @@
   body.walking #walkgo, body.intro #walkgo, body.shoot #walkgo, body:has(#sheet:not([hidden])) #walkgo, body:has(#card:not([hidden])) #walkgo, body:has(dialog[open]) #walkgo, body:has(#news.open) #walkgo { display:none !important; }
   @media (max-width:600px) { body:not(.walking) #next#next#next { right:86px !important; } } /* 지금 할 일 카드는 산책 버튼 자리만큼 비켜 준다 */
 </style>
+
 </head>
 <body>
 <canvas id="c"></canvas>
@@ -1842,7 +1846,7 @@
 <div id="intro" hidden>
   <div class="box">
     <div class="hero"><img src="./loading.webp" alt="" width="72" height="72"><div>
-      <h2>댓글 한 줄에,<br>내 집과 공룡 알 하나.</h2>
+      <h2>로그인 한 번에,<br>내 집과 공룡 알 하나.</h2>
       <p class="sub">원시시대 마을, 우가우가마을</p></div></div>
     <details id="ihow"><summary>어떻게 하나요?</summary><ul>
       <li><b>집</b>내 아이디가 새겨진 집 한 채가 생겨요</li>
@@ -1853,13 +1857,15 @@
     </ul></details>
     <p id="ifrom" hidden></p>
     <p id="istat"></p>
+    <div id="ilogin" hidden><div id="igoog"></div><button id="igbtn" type="button" hidden>구글로 시작</button><button id="ikakao" type="button">카카오로 시작</button><button id="iapple" type="button" hidden>Apple로 시작</button><p id="ilmsg" class="note"></p></div>
+    <p id="iigor">인스타 댓글로 들어온 주민이면 아이디로</p>
     <form id="ifind" class="row">
       <input id="iq" aria-label="아이디로 집 찾기, 주민이 아니면 내 공룡 미리보기" placeholder="인스타 아이디" autocomplete="off" autocapitalize="off" spellcheck="false">
       <button class="ic">내 공룡 보기</button>
     </form>
     <div class="two">
       <button id="ilook" class="ghost">마을 구경하기</button>
-      <button id="ijoin" class="dark ic">알 받으러 가기</button>
+      <button id="ijoin" class="dark ic">인스타 댓글로 받기</button>
     </div>
   </div>
 </div>
@@ -1891,6 +1897,13 @@
   <form id="pinf" class="row"><input id="pinv" type="password" inputmode="numeric" maxlength="4" autocomplete="off" aria-label="숫자 4자리" placeholder="숫자 4자리"><button>확인</button></form>
   <p id="pinmsg" class="note"></p>
   <div class="end"><button class="ghost" id="pinx">구경만 할게요</button></div>
+</dialog>
+<dialog id="nm" class="box">
+  <h2>마을 이름 짓기</h2>
+  <p>돌판과 내 집에 새겨질 이름이에요. 영어·숫자·밑줄(_)·점(.)으로 2~30자. 나중에 못 바꿔요.</p>
+  <form id="nmf" class="row"><input id="nmv" maxlength="30" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="마을 이름" placeholder="예: dino_kim"><button>집 받기</button></form>
+  <p id="nmmsg" class="note"></p>
+  <div class="end"><button class="ghost" id="nmx">다음에 할게요</button></div>
 </dialog>
 
 <dialog id="peek" class="box">
@@ -1986,6 +1999,6 @@
   </div>
 </dialog>
 
-<script type="module" src="./app.js?v=41bde16d"></script>
+<script type="module" src="./app.js?v=b4d1924d"></script>
 </body>
 </html>
