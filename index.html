@@ -2005,6 +2005,39 @@
  #pairHud{position:fixed;z-index:52;pointer-events:none;top:calc(112px + env(safe-area-inset-top));left:12px;background:#0a393af2;color:#bafcee;border:1px solid #83dbc8;border-radius:10px;padding:8px 12px;font-size:14px}
  @media(max-height:490px){#roomPad{bottom:62px;width:84px;height:84px}#pairHud{top:99px}}
 }
+@layer frontier{
+ #delta{position:fixed!important;inset:0!important;margin:0!important;padding:0!important;width:100vw!important;height:100dvh!important;max-width:none!important;max-height:none!important;border:0!important;border-radius:0!important;overflow:hidden!important;background:#123039!important;color:#fff9df!important;touch-action:none!important;user-select:none!important}
+ #delta[open]{display:block!important}#delta [hidden]{display:none!important}
+ #dv,#dv canvas,#dPlay{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;touch-action:none!important}
+ #delta button{border-image:none!important;text-shadow:none!important;position:static!important;display:block!important;margin:0!important;min-width:0!important;border:1px solid #ffe2a354!important;background:#102a32ef!important;color:#fff7de!important;font:inherit!important;font-weight:850!important;cursor:pointer!important;box-shadow:0 3px 0 #07191cb0!important;padding:0!important;touch-action:none!important}
+ #dTop,#dPick,#dTip,#dMeter{position:absolute!important;left:50%!important;transform:translateX(-50%)!important;width:min(92%,480px)!important;box-sizing:border-box!important}
+ #dTop{top:max(14px,env(safe-area-inset-top))!important;display:flex!important;align-items:center!important;justify-content:space-between!important;z-index:2!important;text-shadow:0 2px 5px #00292b!important;pointer-events:none!important}
+ #dTop>div{background:linear-gradient(110deg,#082532f2,#123844cc)!important;border-radius:14px!important;padding:10px 16px!important;border:1px solid #ffe7b552!important}
+ #delta small{display:block!important;color:#ffdb86!important;font-size:12px!important;font-weight:800!important;letter-spacing:.06em!important}
+ #delta strong{display:block!important;font-size:22px!important;line-height:1.22!important;font-weight:900!important;color:#fffbea!important;margin-top:3px!important}
+ #delta #dExit{width:45px!important;height:45px!important;border-radius:50%!important;font-size:28px!important;pointer-events:auto!important}
+ #dPick{bottom:max(16px,env(safe-area-inset-bottom))!important}
+ #dSpin{position:absolute;pointer-events:none;left:50%;transform:translateX(-50%);white-space:nowrap;color:#fffce3!important;font-size:12px;background:#062b34ad;border-radius:24px;padding:6px 14px}
+ #delta:has(#dPick[hidden]) #dSpin{display:none}
+ @media(min-aspect-ratio:6/5){#delta #dSpin{left:27%;bottom:12px!important}}
+ #dTabs{display:grid!important;grid-template-columns:repeat(3,1fr)!important;gap:6px!important;margin-bottom:10px!important}
+ #delta #dTabs button{height:42px!important;border-radius:12px!important;font-size:14px!important}
+ #delta #dTabs button[aria-pressed=true],#delta #dGo,#delta #dAct{color:#35210f!important;background:linear-gradient(#ffed9f,#ffb338)!important;border:2px solid #fff0af!important;box-shadow:0 4px 0 #ab551d,0 6px 14px #0b273766!important}
+ #dCard{background:linear-gradient(135deg,#133e46fa,#081f2dfc)!important;padding:16px 19px 19px!important;border:1px solid #dcb273!important;border-radius:20px!important;box-shadow:0 8px 22px #05182959!important}
+ #dCopy{font-size:14px!important;line-height:1.45!important;margin:6px 0 12px!important;min-height:2.9em!important;color:#d8f6ee!important;word-break:keep-all!important}
+ #delta #dGo{width:100%!important;height:48px!important;border-radius:13px!important;font-size:18px!important}
+ #delta button:disabled{filter:grayscale(.8)!important;opacity:.82!important}
+ #dMeter{top:calc(max(14px,env(safe-area-inset-top)) + 74px)!important;background:#12323d!important;height:9px!important;border-radius:8px!important;overflow:hidden!important}
+ #dMeter i{display:block!important;background:#ffd559!important;height:100%!important;transition:width .18s!important}
+ #dTip{color:#fff9df!important;top:calc(max(14px,env(safe-area-inset-top)) + 92px)!important;width:max-content!important;max-width:94%!important;text-align:center!important;background:#062b34dc!important;padding:6px 13px!important;border-radius:13px!important;font-size:14px!important;font-weight:800!important;pointer-events:none!important}
+ #dArrow{position:absolute!important;color:#ffe37b!important;font:30px/1 sans-serif!important;text-shadow:0 2px 4px #06242e!important;pointer-events:none!important}
+ #dPad,#delta #dAct{position:absolute!important;left:auto!important;top:auto!important;bottom:calc(26px + env(safe-area-inset-bottom))!important;width:106px!important;height:106px!important;border-radius:50%!important;display:grid!important;place-items:center!important}
+ #dPad{left:max(22px,env(safe-area-inset-left))!important;border:2px solid #fff9!important;background:#032d4080!important;touch-action:none!important}
+ #dPad i{width:46%!important;height:46%!important;border-radius:50%!important;background:linear-gradient(#ffffffed,#a3ece1ce)!important;box-shadow:0 3px 8px #05203388!important}
+ #delta #dAct{right:max(22px,env(safe-area-inset-right))!important;font-size:17px!important;width:94px!important;height:94px!important}
+ @media(max-height:710px){#dCard{padding:10px 13px 14px!important}#delta #dTabs button{height:35px!important}#dCopy{margin:3px 0 6px!important}#delta #dGo{height:41px!important}}
+ @media(min-aspect-ratio:6/5){#dPick{left:auto!important;right:max(16px,env(safe-area-inset-right))!important;width:min(40%,410px)!important;transform:none!important;bottom:50%!important;translate:0 50%!important;max-height:calc(100% - 16px)!important;overflow:auto!important;padding-top:46px!important}#dTop{width:94%!important}#delta #dTabs button{font-size:12px!important}#dTip{top:12px!important;max-width:36%!important}#dMeter{top:8px!important;width:30%!important}}
+}
 </style>
 <link rel="stylesheet" href="./village.css?v=341e6aa7">
 
@@ -2243,6 +2276,15 @@
   <button id="bondFlip"></button>
 </dialog>
 
+<dialog id="delta" aria-label="공룡 원정대">
+ <div id="dv"></div>
+ <div id="dTop"><div><small id="dKicker"></small><strong id="dTitle"></strong></div><button id="dExit" aria-label="돌아가기">×</button></div>
+ <span id="dSpin">밀어서 회전　·　톡 눌러 포효</span><div id="dPick"><div id="dTabs"></div>
+ <div id="dCard"><small id="dType"></small><strong id="dName"></strong><div id="dCopy"></div>
+ <button id="dGo">원정 시작</button></div></div>
+ <div id="dPlay" hidden><div id="dMeter"><i></i></div><div id="dTip"></div><div id="dArrow">➤</div>
+ <div id="dPad"><i></i></div><button id="dAct"></button></div>
+</dialog>
 <dialog id="duo" aria-labelledby="duoHeading">
 <header><h2 id="duoHeading">별빛 탐험대</h2><button id="duoClose" aria-label="닫기">×</button></header>
 <div id="duoNew">
@@ -2487,6 +2529,6 @@
   </div>
 </dialog>
 
-<script type="module" src="./app.js?v=a5d70fdf"></script>
+<script type="module" src="./app.js?v=51cadfa3"></script>
 </body>
 </html>
