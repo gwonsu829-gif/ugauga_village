@@ -2109,6 +2109,56 @@
     <div class="prog"><i></i></div>
   </div>
 </div></div>
+<style>
+#entryRetry:not([hidden]){position:fixed;inset:0;z-index:2147483647;display:flex;align-items:center;justify-content:center;background:#101e26;color:#fff7e1;text-align:center;font:16px/1.55 system-ui,sans-serif;touch-action:auto}
+#entryRetry section{width:min(88%,360px);max-height:90%;overflow:auto;word-break:keep-all}
+#entryRetry strong{font-size:22px;color:#ffd279}
+#entryRetry button,#entryRetry input{display:block;width:100%;box-sizing:border-box;padding:13px 8px;border:0;border-radius:12px;background:#ffcc70;color:#302316;font:bold 16px system-ui;margin:10px 0}
+#entryRetry input{background:#233944;color:white;user-select:text;-webkit-user-select:text;font:14px system-ui}
+#entryRetry #entryCopy{background:#37555c;color:white}
+</style>
+<div id="entryRetry" role="alert" hidden><section>
+<strong id="entryReason">마을을 열지 못했어요</strong>
+<p>인스타그램에서는 오른쪽 위 ⋯ 메뉴에서 외부 브라우저로 열어 주세요. 아래 주소를 복사해 Safari나 Chrome에 붙여 넣어도 돼요.</p>
+<button id="entryAgain">가벼운 모드로 다시 열기</button>
+<input id="entryURL" readonly aria-label="게임 주소">
+<button id="entryCopy">게임 주소 복사</button>
+</section></div>
+<script>
+(function(){
+  const byId = id => document.getElementById(id), panel = byId('entryRetry'), field = byId('entryURL');
+  let ready = false, lost = false;
+  function show(message){
+    if (!panel.hidden) return;
+    byId('entryReason').textContent = message;
+    panel.hidden = false;
+  }
+  const timer = setTimeout(() => show('마을을 여는 데 시간이 걸려요'), 15000);
+  window.villageReady = function(){
+    ready = true;
+    clearTimeout(timer);
+    if (!lost) panel.hidden = true;
+  };
+  window.villageGraphicsError = () => show('3D 화면을 열 수 없어요');
+  byId('c').addEventListener('webglcontextlost', () => {lost = true; window.villageGraphicsError()});
+  byId('c').addEventListener('webglcontextrestored', () => {lost = false; if (ready) panel.hidden = true});
+  window.addEventListener('error', e => {
+    if (!ready && (e.target === window || e.target.tagName === 'SCRIPT')) show('게임을 불러오지 못했어요');
+  }, true);
+  window.addEventListener('unhandledrejection', () => {if (!ready) show('게임을 시작하지 못했어요')});
+  field.value = location.origin + location.pathname;
+  byId('entryAgain').onclick = () => {
+    const url = new URL(location.href);
+    url.searchParams.set('lite','1');
+    url.searchParams.set('retry',String(Date.now()));
+    location.replace(url.href);
+  };
+  byId('entryCopy').onclick = async function(){
+    try {await navigator.clipboard.writeText(field.value); this.textContent = '주소를 복사했어요'}
+    catch(e){field.focus();field.select();this.textContent = '선택한 주소를 길게 눌러 복사하세요'}
+  };
+})();
+</script>
 <script>(() => { // 기다리는 동안 족장 말이 바뀐다
   const lines = ['우가! 마을 짓는 중. 잠깐 기다려라.', '돌 나르는 중. 무겁다. 조금만.', '공룡 깨우는 중. 살살 깨워야 한다.', '모닥불 피우는 중. 후, 후.', '거의 다 됐다. 진짜다. 우가.'], p = document.getElementById('loadmsg'); let i = 0;
   window.loadTick = setInterval(() => { p.textContent = ++i > 12 ? '오래 걸린다. 새로 고쳐 봐라. 우가.' : lines[i % lines.length]; }, 1700);
@@ -2586,6 +2636,6 @@
   </div>
 </dialog>
 
-<script type="module" src="./app.js?v=0b74b2d3"></script>
+<script type="module" src="./app.js?v=3e210ecc"></script>
 </body>
 </html>
