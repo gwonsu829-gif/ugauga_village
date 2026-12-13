@@ -2047,7 +2047,31 @@
  #duo #duoDelta{background:#136759!important;color:#fff5cf!important}
  @media(max-width:355px){#delta #dGo,#delta #dFriend{font-size:12px!important}}
 }
-</style>
+@layer frontier{
+ #delta #sEnter,#delta #sHall button{height:42px!important;border-radius:12px!important;background:#164e58!important;color:#ffefc8!important;font-size:14px!important;min-height:0!important;padding:0 10px!important}
+ #delta #sEnter{width:100%!important;background:linear-gradient(110deg,#622b41,#9a411f)!important;margin-bottom:8px!important}
+ #delta #sHall{border-radius:17px;border:1px solid #fbc67199;background:linear-gradient(140deg,#132e3bf7,#0b202bf7);padding:12px 15px;margin-bottom:9px;color:#fff2ce!important;font-size:14px;line-height:1.45}
+ #sHall b{font-size:19px;color:#ffdb85!important;letter-spacing:.07em}
+ #sHall p{margin:4px 0 10px;color:#e3fbff!important}
+ #sHall .sRow{display:flex;align-items:center;gap:8px;justify-content:space-between}
+ #sHall input{background:#edf5e8!important;border:0!important;border-radius:10px!important;color:#1b353c!important;text-align:center;height:42px;font-size:16px;width:60%;min-width:0;user-select:text;touch-action:auto}
+ #delta #sHall :is(#sBoss,#sCreate){background:linear-gradient(#ffde86,#ff9c37)!important;color:#40220d!important;font-weight:900!important}
+ #delta #sHall #sCreate{width:100%!important;margin-bottom:10px!important}
+ #sSeats{display:grid;grid-template-columns:repeat(2,1fr);gap:4px;margin:7px 0}
+ #sSeats span{background:#24505b;padding:5px;border-radius:7px;font-size:13px;text-align:center;color:#f6ffef!important}
+ #sHall #sLaunch button,#sHall #sJoin{flex:1}
+ #sNote{font-size:13px;min-height:19px;color:#ffe29a!important;word-break:keep-all;margin-top:6px}
+ #delta.sMode #dSpin,#delta.sMode #sEnter{display:none!important}
+ #delta.sMode #dPick{max-height:calc(100dvh - 104px);overflow-y:auto;touch-action:pan-y;padding-bottom:5px}
+ #delta.sMode #dPick *{touch-action:pan-y!important}
+ #delta.sMode #dCard{padding:10px 14px 15px!important}
+ #delta.sMode #dName{font-size:18px!important}
+ #delta.sMode #dCopy{min-height:0!important;margin:4px 0 9px!important}
+ #delta.sMode #dMeter i{background:linear-gradient(90deg,#ff533f,#ffca43)!important}
+ #delta #sBurst{position:absolute;left:50%;top:21%;transform:translateX(-50%);width:max-content;max-width:95%;text-align:center;pointer-events:none;font-weight:900;font-size:21px;color:#fff3ab!important;text-shadow:0 2px 3px #4b1603,0 0 10px #761706}
+ @media(min-aspect-ratio:6/5){#delta.sMode #dPick{max-height:97dvh;padding-top:50px}#delta #sBurst{top:17%;font-size:16px}}
+ @media(max-height:700px){#delta.sMode #dCopy{font-size:12px!important}#delta #sHall button{height:35px!important}#delta #sHall{padding:8px 12px}}
+}</style>
 <link rel="stylesheet" href="./village.css?v=341e6aa7">
 
 </head>
@@ -2288,10 +2312,17 @@
 <dialog id="delta" aria-label="공룡 원정대">
  <div id="dv"></div>
  <div id="dTop"><div><small id="dKicker"></small><strong id="dTitle"></strong></div><button id="dExit" aria-label="돌아가기">×</button></div>
- <span id="dSpin">밀어서 회전　·　톡 눌러 포효</span><div id="dPick"><div id="dTabs"></div>
+ <span id="dSpin">밀어서 회전　·　톡 눌러 포효</span><div id="dPick"><button id="sEnter">화산왕 토벌 · 2~4인 원정대</button><section id="sHall" hidden>
+ <div id="sDoor"><b>화산섬 원정대</b><p>친구 2~4명이 서로 다른 공룡으로 도전해요.</p>
+ <button id="sCreate">초대 코드 만들기</button>
+ <div class="sRow"><input id="sCode" aria-label="초대 코드" maxlength="8" placeholder="친구 코드 8자리" autocapitalize="characters" autocomplete="off"><button id="sJoin">참가</button></div></div>
+ <div id="sRoom" hidden><div class="sRow"><b id="sPin"></b><button id="sCopy">코드 복사</button></div>
+ <div id="sSeats"></div><div class="sRow" id="sLaunch"><button id="sTrail">수정 탐험</button><button id="sBoss">거대 보스전</button></div></div>
+ <div id="sNote" role="status"></div>
+</section><div id="dTabs"></div>
  <div id="dCard"><small id="dType"></small><strong id="dName"></strong><div id="dCopy"></div>
  <div id="dButtons"><button id="dFriend">친구와 함께</button><button id="dGo">원정 시작</button></div></div></div>
- <div id="dPlay" hidden><div id="dMeter"><i></i></div><div id="dTip"></div><div id="dAlly" hidden></div><div id="dArrow">➤</div>
+ <div id="dPlay" hidden><div id="sBurst" hidden></div><div id="dMeter"><i></i></div><div id="dTip"></div><div id="dAlly" hidden></div><div id="dArrow">➤</div>
  <div id="dPad"><i></i></div><button id="dAct"></button></div>
 </dialog>
 <dialog id="duo" aria-labelledby="duoHeading">
@@ -2538,6 +2569,6 @@
   </div>
 </dialog>
 
-<script type="module" src="./app.js?v=fef9ee76"></script>
+<script type="module" src="./app.js?v=84c403e6"></script>
 </body>
 </html>
