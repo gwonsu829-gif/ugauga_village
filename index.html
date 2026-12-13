@@ -2071,6 +2071,18 @@
  #delta #sBurst{position:absolute;left:50%;top:21%;transform:translateX(-50%);width:max-content;max-width:95%;text-align:center;pointer-events:none;font-weight:900;font-size:21px;color:#fff3ab!important;text-shadow:0 2px 3px #4b1603,0 0 10px #761706}
  @media(min-aspect-ratio:6/5){#delta.sMode #dPick{max-height:97dvh;padding-top:50px}#delta #sBurst{top:17%;font-size:16px}}
  @media(max-height:700px){#delta.sMode #dCopy{font-size:12px!important}#delta #sHall button{height:35px!important}#delta #sHall{padding:8px 12px}}
+}@layer frontier{
+ #sRegion{display:flex;align-items:center;gap:6px;margin:6px 0}
+ #delta #sZone{font:inherit;color:#fff8dc!important;background:#194853;border:1px solid #508f91;border-radius:9px;height:36px;min-width:0;flex:1;padding:0 5px;opacity:1}
+ #delta #sHall #sLootOpen{height:35px!important;background:#73412b!important;color:#ffdf8b!important}
+ #sTrove{position:absolute;left:50%;bottom:max(20px,env(safe-area-inset-bottom));transform:translateX(-50%);width:min(92%,460px);padding:15px;border:1px solid #d4af65;border-radius:18px;background:#092a36f7;box-sizing:border-box;color:#fff1c7!important;text-align:center}
+ #sTrove div{display:flex;gap:5px;margin:8px 0}
+ #delta #sTrove button{flex:1;padding:6px 2px!important;border-radius:10px!important;font-size:13px!important;min-height:42px!important}
+ #delta #sTrove :is(button[aria-pressed=true],#sHatch){background:#ffc257!important;color:#3d2313!important}
+ #sTrove small{font-size:11px!important}
+ #sLootText{font-size:14px;margin:7px 0}
+ #delta #sLootClose{width:100%}
+ @media(min-aspect-ratio:6/5){#sTrove{width:42%;left:77%;bottom:50%;transform:translate(-50%,50%)}}
 }</style>
 <link rel="stylesheet" href="./village.css?v=341e6aa7">
 
@@ -2312,8 +2324,9 @@
 <dialog id="delta" aria-label="공룡 원정대">
  <div id="dv"></div>
  <div id="dTop"><div><small id="dKicker"></small><strong id="dTitle"></strong></div><button id="dExit" aria-label="돌아가기">×</button></div>
- <span id="dSpin">밀어서 회전　·　톡 눌러 포효</span><div id="dPick"><button id="sEnter">화산왕 토벌 · 2~4인 원정대</button><section id="sHall" hidden>
- <div id="sDoor"><b>화산섬 원정대</b><p>친구 2~4명이 서로 다른 공룡으로 도전해요.</p>
+ <span id="dSpin">밀어서 회전　·　톡 눌러 포효</span><div id="dPick"><button id="sEnter">지역 보스 · 2~4인 원정대</button><section id="sHall" hidden>
+ <div id="sRegion"><select id="sZone" aria-label="보스 지역"><option value="0">화산 · 화산왕</option><option value="1">독늪 · 뼈갑옷 독룡</option><option value="2">심해 · 수정 군주</option></select><button id="sLootOpen">전리품</button></div>
+ <div id="sDoor"><b>지역 보스 원정대</b><p>친구 2~4명이 서로 다른 공룡으로 도전해요.</p>
  <button id="sCreate">초대 코드 만들기</button>
  <div class="sRow"><input id="sCode" aria-label="초대 코드" maxlength="8" placeholder="친구 코드 8자리" autocapitalize="characters" autocomplete="off"><button id="sJoin">참가</button></div></div>
  <div id="sRoom" hidden><div class="sRow"><b id="sPin"></b><button id="sCopy">코드 복사</button></div>
@@ -2322,7 +2335,11 @@
 </section><div id="dTabs"></div>
  <div id="dCard"><small id="dType"></small><strong id="dName"></strong><div id="dCopy"></div>
  <div id="dButtons"><button id="dFriend">친구와 함께</button><button id="dGo">원정 시작</button></div></div></div>
- <div id="dPlay" hidden><div id="sBurst" hidden></div><div id="dMeter"><i></i></div><div id="dTip"></div><div id="dAlly" hidden></div><div id="dArrow">➤</div>
+ <section id="sTrove" hidden>
+ <div id="sPages"></div><strong id="sLootTitle"></strong><p id="sLootText"></p>
+ <div><button id="sHatch"></button><button id="sEquip"></button></div>
+ <small>원정 전용 동행 공룡과 외형 장비 · 이 기기에 저장</small>
+ <button id="sLootClose">원정대로 돌아가기</button></section><div id="dPlay" hidden><div id="sBurst" hidden></div><div id="dMeter"><i></i></div><div id="dTip"></div><div id="dAlly" hidden></div><div id="dArrow">➤</div>
  <div id="dPad"><i></i></div><button id="dAct"></button></div>
 </dialog>
 <dialog id="duo" aria-labelledby="duoHeading">
@@ -2569,6 +2586,6 @@
   </div>
 </dialog>
 
-<script type="module" src="./app.js?v=84c403e6"></script>
+<script type="module" src="./app.js?v=0b74b2d3"></script>
 </body>
 </html>
