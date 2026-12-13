@@ -2038,6 +2038,15 @@
  @media(max-height:710px){#dCard{padding:10px 13px 14px!important}#delta #dTabs button{height:35px!important}#dCopy{margin:3px 0 6px!important}#delta #dGo{height:41px!important}}
  @media(min-aspect-ratio:6/5){#dPick{left:auto!important;right:max(16px,env(safe-area-inset-right))!important;width:min(40%,410px)!important;transform:none!important;bottom:50%!important;translate:0 50%!important;max-height:calc(100% - 16px)!important;overflow:auto!important;padding-top:46px!important}#dTop{width:94%!important}#delta #dTabs button{font-size:12px!important}#dTip{top:12px!important;max-width:36%!important}#dMeter{top:8px!important;width:30%!important}}
 }
+@layer frontier{
+ #delta #dAlly{position:absolute;left:0;top:0;pointer-events:none;color:#adfffa!important;background:#052738d9;font-size:12px;font-weight:900;padding:3px 9px;border:1px solid #5af8f0;border-radius:15px;white-space:nowrap}
+ #delta #dButtons{display:grid;grid-template-columns:36% 1fr;gap:8px}
+ #delta #dFriend{font-size:14px!important;color:#b6fff0!important;border:1px solid #5ccbbb!important;border-radius:12px!important;background:#154a51!important}
+ #delta #dGo{font-size:15px!important}
+ #delta #dTabs button:disabled{opacity:.64!important;font-size:12px!important}
+ #duo #duoDelta{background:#136759!important;color:#fff5cf!important}
+ @media(max-width:355px){#delta #dGo,#delta #dFriend{font-size:12px!important}}
+}
 </style>
 <link rel="stylesheet" href="./village.css?v=341e6aa7">
 
@@ -2281,8 +2290,8 @@
  <div id="dTop"><div><small id="dKicker"></small><strong id="dTitle"></strong></div><button id="dExit" aria-label="돌아가기">×</button></div>
  <span id="dSpin">밀어서 회전　·　톡 눌러 포효</span><div id="dPick"><div id="dTabs"></div>
  <div id="dCard"><small id="dType"></small><strong id="dName"></strong><div id="dCopy"></div>
- <button id="dGo">원정 시작</button></div></div>
- <div id="dPlay" hidden><div id="dMeter"><i></i></div><div id="dTip"></div><div id="dArrow">➤</div>
+ <div id="dButtons"><button id="dFriend">친구와 함께</button><button id="dGo">원정 시작</button></div></div></div>
+ <div id="dPlay" hidden><div id="dMeter"><i></i></div><div id="dTip"></div><div id="dAlly" hidden></div><div id="dArrow">➤</div>
  <div id="dPad"><i></i></div><button id="dAct"></button></div>
 </dialog>
 <dialog id="duo" aria-labelledby="duoHeading">
@@ -2298,7 +2307,7 @@
 <div id="duoPartner" hidden>
 <button id="duoVisit"></button>
 <p id="duoMission"></p>
-<button id="duoTogether">같은 마을에서 함께 걷기</button><button id="duoGo"></button><button id="duoHeart"></button>
+<button id="duoDelta">둘이서 공룡 원정 · 여울섬</button><button id="duoTogether">같은 마을에서 함께 걷기</button><button id="duoGo"></button><button id="duoHeart"></button>
 </div><button id="duoLeave">연결 해제</button>
 </section>
 <p id="duoStatus" role="status"></p>
@@ -2529,6 +2538,6 @@
   </div>
 </dialog>
 
-<script type="module" src="./app.js?v=51cadfa3"></script>
+<script type="module" src="./app.js?v=fef9ee76"></script>
 </body>
 </html>
